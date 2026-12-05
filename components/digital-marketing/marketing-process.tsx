@@ -1,5 +1,3 @@
-"use client";
-
 import { MARKETING_PROCESS_STEPS } from "@/lib/marketing-content";
 import Reveal from "@/components/reveal";
 

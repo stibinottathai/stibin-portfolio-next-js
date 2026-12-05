@@ -1,0 +1,26 @@
+# Stibin Augustine
+
+> Freelance Full-Stack Web Developer, Flutter Mobile App Engineer, AI Integrations Developer, and Digital Marketing & SEO Specialist based in Bur Dubai, Dubai, UAE. Available for freelance projects, consulting, and remote engagements worldwide.
+
+## Core Pages
+
+- [Portfolio & Overview](https://www.stibin.website/): Full-stack engineering, Flutter mobile apps, AI solutions, experience (Qatar Olympic Committee, LM Pay), projects, certifications, and direct contact.
+- [Freelance Services Hub](https://www.stibin.website/services): Directory of specialized web, mobile, AI, and SEO freelance services in Dubai and remotely.
+- [Digital Marketing, SEO, AEO, GEO & Paid Ads](https://www.stibin.website/digital-marketing): Proven #1 Google organic ranking case studies (Brandovastudio.com), Google Ads, Meta Ads, technical SEO, AEO/GEO, and marketing capabilities.
+
+## Specialized Service Pages
+
+- [Freelance Web Developer in Dubai](https://www.stibin.website/services/web-developer-dubai): Custom websites, business platforms, full-stack web apps, and SEO-ready architecture.
+- [Freelance Next.js Developer in Dubai](https://www.stibin.website/services/nextjs-developer-dubai): Server-rendered React/TypeScript web applications, SaaS dashboards, and migrations.
+- [Freelance WordPress Developer in Dubai](https://www.stibin.website/services/wordpress-developer-dubai): Editable WordPress websites, high-converting landing pages, speed optimization, and SEO cleanup.
+- [Freelance App Developer in Dubai](https://www.stibin.website/services/app-developer-dubai): Cross-platform iOS and Android mobile apps, startup MVPs, and enterprise apps.
+- [Freelance Flutter Developer in Dubai](https://www.stibin.website/services/flutter-developer-dubai): Clean Architecture Flutter engineering with Riverpod, Bloc, Firebase, and REST APIs.
+- [Freelance SEO Consultant in Dubai](https://www.stibin.website/services/seo-freelancer-dubai): Technical SEO audits, local Dubai SEO, Core Web Vitals, schema markup, and AEO/GEO search visibility.
+- [Freelance AI Developer in Dubai](https://www.stibin.website/services/ai-developer-dubai): OpenAI/LLM API integrations, custom AI assistants, and automated business workflows.
+
+## Contact
+
+- Location: Bur Dubai, Dubai, United Arab Emirates
+- Email: stibinaugustine3047@gmail.com
+- Phone / WhatsApp: +971 56 556 4136
+- GitHub: https://github.com/stibinottathai

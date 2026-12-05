@@ -75,7 +75,7 @@ export default async function Image() {
               fontFamily: "monospace",
             }}
           >
-            stibin.website
+            www.stibin.website
           </span>
         </div>
 

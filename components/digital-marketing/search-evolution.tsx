@@ -1,5 +1,3 @@
-"use client";
-
 import { EVOLUTION_CARDS, EVOLUTION_STEPS } from "@/lib/marketing-content";
 import Reveal from "@/components/reveal";
 
@@ -51,9 +49,9 @@ export default function SearchEvolution() {
                       {step.tag}
                     </span>
                   </div>
-                  <h4 className="mt-3 text-base font-bold text-(--foreground)">
+                  <h3 className="mt-3 text-base font-bold text-(--foreground)">
                     {step.label}
-                  </h4>
+                  </h3>
                   <p className="mt-1.5 text-xs leading-relaxed text-(--muted)">
                     {step.description}
                   </p>

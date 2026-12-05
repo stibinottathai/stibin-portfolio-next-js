@@ -1,33 +1,24 @@
 import type { MetadataRoute } from "next";
 import { SERVICE_PAGES } from "@/lib/service-pages";
+import { SITE_URL } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const siteUrl = "https://stibin.website";
-
   return [
     {
-      url: siteUrl,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 1.0,
+      url: SITE_URL,
+      lastModified: "2026-12-05",
     },
     {
-      url: `${siteUrl}/digital-marketing`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.9,
+      url: `${SITE_URL}/digital-marketing`,
+      lastModified: "2026-12-05",
     },
     {
-      url: `${siteUrl}/services`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.9,
+      url: `${SITE_URL}/services`,
+      lastModified: "2026-12-05",
     },
     ...SERVICE_PAGES.map((service) => ({
-      url: `${siteUrl}/services/${service.slug}`,
-      lastModified: new Date(),
-      changeFrequency: "monthly" as const,
-      priority: 0.85,
+      url: `${SITE_URL}/services/${service.slug}`,
+      lastModified: service.lastModified,
     })),
   ];
 }

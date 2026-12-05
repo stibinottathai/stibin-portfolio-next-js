@@ -1,5 +1,3 @@
-"use client";
-
 import MarketingNav from "./marketing-nav";
 import MarketingHero from "./marketing-hero";
 import CaseStudies from "./case-studies";

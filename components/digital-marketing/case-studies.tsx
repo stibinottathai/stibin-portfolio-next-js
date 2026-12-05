@@ -1,5 +1,3 @@
-"use client";
-
 import { CASE_STUDIES } from "@/lib/marketing-content";
 import Reveal from "@/components/reveal";
 

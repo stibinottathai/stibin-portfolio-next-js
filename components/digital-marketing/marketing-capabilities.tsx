@@ -1,5 +1,3 @@
-"use client";
-
 import { MARKETING_CAPABILITIES } from "@/lib/marketing-content";
 import Reveal from "@/components/reveal";
 

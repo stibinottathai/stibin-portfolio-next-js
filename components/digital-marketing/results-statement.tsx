@@ -1,5 +1,3 @@
-"use client";
-
 import { RESULTS_STATEMENT } from "@/lib/marketing-content";
 import Reveal from "@/components/reveal";
 

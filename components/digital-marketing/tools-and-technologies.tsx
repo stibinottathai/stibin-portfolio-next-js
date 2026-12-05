@@ -1,5 +1,3 @@
-"use client";
-
 import { TOOLS_DATA } from "@/lib/marketing-content";
 import Reveal from "@/components/reveal";
 

@@ -1,5 +1,3 @@
-"use client";
-
 import { EXPERTISE_CARDS } from "@/lib/marketing-content";
 import Reveal from "@/components/reveal";
 

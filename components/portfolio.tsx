@@ -167,7 +167,7 @@ function Nav({
 
   const links = [
     { href: "#about", label: t.nav.about },
-    { href: "#services", label: t.nav.services },
+    { href: "/services", label: t.nav.services },
     { href: "#skills", label: t.nav.skills },
     { href: "#experience", label: t.nav.experience },
     { href: "#projects", label: t.nav.projects },
@@ -211,13 +211,13 @@ function Nav({
         {/* Center Streamlined Desktop Nav Links (Floating Glass Pill) */}
         <div className="hidden md:flex items-center gap-1 rounded-full border border-(--border) bg-(--surface-2)/60 p-1 backdrop-blur dark:border-cyan-500/30 dark:bg-slate-900/85 dark:backdrop-blur-xl">
           {links.map((l) => (
-            <a
+            <Link
               key={l.href}
               href={l.href}
               className="rounded-full px-3.5 py-1 text-xs font-medium text-(--muted) transition-all hover:bg-(--surface) hover:text-(--foreground) dark:hover:bg-gradient-to-r dark:hover:from-cyan-500/20 dark:hover:to-indigo-500/20 dark:hover:text-cyan-200 dark:hover:border dark:hover:border-cyan-400/30"
             >
               {l.label}
-            </a>
+            </Link>
           ))}
         </div>
 
@@ -259,14 +259,14 @@ function Nav({
         <div className="border-t border-(--border) bg-(--background)/95 px-5 py-4 backdrop-blur-xl md:hidden animate-in slide-in-from-top-2 duration-200 dark:bg-slate-950/95 dark:border-cyan-500/25">
           <div className="flex flex-col space-y-2.5">
             {links.map((l) => (
-              <a
+              <Link
                 key={l.href}
                 href={l.href}
                 onClick={() => setOpen(false)}
                 className="py-1 text-sm font-medium text-(--muted) transition-colors hover:text-(--foreground) dark:hover:text-cyan-300"
               >
                 {l.label}
-              </a>
+              </Link>
             ))}
             <div className="pt-3 border-t border-(--border) dark:border-cyan-500/20 flex flex-col gap-2.5">
               <Link
@@ -346,6 +346,9 @@ function Hero({ content, t }: { content: PortfolioContent; t: UIStrings }) {
               <span>{t.hero.greeting} </span>
               <span className="text-gradient">{hero.name}</span>
             </h1>
+            <p className="mt-3 font-mono text-xs sm:text-sm font-semibold tracking-wide text-(--accent)">
+              Freelance Full-Stack Web Developer · Flutter App Engineer · SEO &amp; Digital Marketer in Dubai, UAE
+            </p>
           </Reveal>
 
           <Reveal eager>
@@ -534,6 +537,41 @@ function ServicesSection({ t }: { t: UIStrings }) {
           </Reveal>
         ))}
       </div>
+
+      <Reveal className="mt-6">
+        <div className="card flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 sm:p-6 border-cyan-500/20 bg-(--surface-2)/40">
+          <div>
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-(--accent)">
+              Looking for a specific freelance specialist in Dubai?
+            </p>
+            <div className="mt-2 flex flex-wrap gap-2">
+              {[
+                { href: "/services/web-developer-dubai", label: "Web Developer Dubai" },
+                { href: "/services/nextjs-developer-dubai", label: "Next.js Developer" },
+                { href: "/services/wordpress-developer-dubai", label: "WordPress Developer" },
+                { href: "/services/app-developer-dubai", label: "App Developer Dubai" },
+                { href: "/services/flutter-developer-dubai", label: "Flutter Developer" },
+                { href: "/services/seo-freelancer-dubai", label: "SEO Consultant Dubai" },
+                { href: "/services/ai-developer-dubai", label: "AI Developer Dubai" },
+              ].map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="chip hover:border-cyan-400/50 hover:text-(--foreground) transition-colors"
+                >
+                  {item.label} →
+                </Link>
+              ))}
+            </div>
+          </div>
+          <Link
+            href="/services"
+            className="shrink-0 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-4 py-2 font-mono text-xs font-semibold text-(--accent) hover:bg-cyan-400/20 transition-colors text-center"
+          >
+            All Services →
+          </Link>
+        </div>
+      </Reveal>
     </section>
   );
 }
@@ -572,6 +610,41 @@ function SkillsSection({
           </Reveal>
         ))}
       </div>
+
+      <Reveal className="mt-6">
+        <div className="card flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 sm:p-6 border-cyan-500/20 bg-(--surface-2)/40">
+          <div>
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-(--accent)">
+              Looking for a specific freelance specialist in Dubai?
+            </p>
+            <div className="mt-2 flex flex-wrap gap-2">
+              {[
+                { href: "/services/web-developer-dubai", label: "Web Developer Dubai" },
+                { href: "/services/nextjs-developer-dubai", label: "Next.js Developer" },
+                { href: "/services/wordpress-developer-dubai", label: "WordPress Developer" },
+                { href: "/services/app-developer-dubai", label: "App Developer Dubai" },
+                { href: "/services/flutter-developer-dubai", label: "Flutter Developer" },
+                { href: "/services/seo-freelancer-dubai", label: "SEO Consultant Dubai" },
+                { href: "/services/ai-developer-dubai", label: "AI Developer Dubai" },
+              ].map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="chip hover:border-cyan-400/50 hover:text-(--foreground) transition-colors"
+                >
+                  {item.label} →
+                </Link>
+              ))}
+            </div>
+          </div>
+          <Link
+            href="/services"
+            className="shrink-0 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-4 py-2 font-mono text-xs font-semibold text-(--accent) hover:bg-cyan-400/20 transition-colors text-center"
+          >
+            All Services →
+          </Link>
+        </div>
+      </Reveal>
     </section>
   );
 }
@@ -630,6 +703,41 @@ function ExperienceSection({
           </Reveal>
         ))}
       </div>
+
+      <Reveal className="mt-6">
+        <div className="card flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 sm:p-6 border-cyan-500/20 bg-(--surface-2)/40">
+          <div>
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-(--accent)">
+              Looking for a specific freelance specialist in Dubai?
+            </p>
+            <div className="mt-2 flex flex-wrap gap-2">
+              {[
+                { href: "/services/web-developer-dubai", label: "Web Developer Dubai" },
+                { href: "/services/nextjs-developer-dubai", label: "Next.js Developer" },
+                { href: "/services/wordpress-developer-dubai", label: "WordPress Developer" },
+                { href: "/services/app-developer-dubai", label: "App Developer Dubai" },
+                { href: "/services/flutter-developer-dubai", label: "Flutter Developer" },
+                { href: "/services/seo-freelancer-dubai", label: "SEO Consultant Dubai" },
+                { href: "/services/ai-developer-dubai", label: "AI Developer Dubai" },
+              ].map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="chip hover:border-cyan-400/50 hover:text-(--foreground) transition-colors"
+                >
+                  {item.label} →
+                </Link>
+              ))}
+            </div>
+          </div>
+          <Link
+            href="/services"
+            className="shrink-0 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-4 py-2 font-mono text-xs font-semibold text-(--accent) hover:bg-cyan-400/20 transition-colors text-center"
+          >
+            All Services →
+          </Link>
+        </div>
+      </Reveal>
     </section>
   );
 }
@@ -752,6 +860,41 @@ function ProjectsSection({
           <ProjectCard key={p.title} project={p} delay={(i % 3) * 80} t={t} />
         ))}
       </div>
+
+      <Reveal className="mt-6">
+        <div className="card flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 sm:p-6 border-cyan-500/20 bg-(--surface-2)/40">
+          <div>
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-(--accent)">
+              Looking for a specific freelance specialist in Dubai?
+            </p>
+            <div className="mt-2 flex flex-wrap gap-2">
+              {[
+                { href: "/services/web-developer-dubai", label: "Web Developer Dubai" },
+                { href: "/services/nextjs-developer-dubai", label: "Next.js Developer" },
+                { href: "/services/wordpress-developer-dubai", label: "WordPress Developer" },
+                { href: "/services/app-developer-dubai", label: "App Developer Dubai" },
+                { href: "/services/flutter-developer-dubai", label: "Flutter Developer" },
+                { href: "/services/seo-freelancer-dubai", label: "SEO Consultant Dubai" },
+                { href: "/services/ai-developer-dubai", label: "AI Developer Dubai" },
+              ].map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="chip hover:border-cyan-400/50 hover:text-(--foreground) transition-colors"
+                >
+                  {item.label} →
+                </Link>
+              ))}
+            </div>
+          </div>
+          <Link
+            href="/services"
+            className="shrink-0 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-4 py-2 font-mono text-xs font-semibold text-(--accent) hover:bg-cyan-400/20 transition-colors text-center"
+          >
+            All Services →
+          </Link>
+        </div>
+      </Reveal>
     </section>
   );
 }
@@ -997,6 +1140,41 @@ function EducationSection({
           </Reveal>
         ))}
       </div>
+
+      <Reveal className="mt-6">
+        <div className="card flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 sm:p-6 border-cyan-500/20 bg-(--surface-2)/40">
+          <div>
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-(--accent)">
+              Looking for a specific freelance specialist in Dubai?
+            </p>
+            <div className="mt-2 flex flex-wrap gap-2">
+              {[
+                { href: "/services/web-developer-dubai", label: "Web Developer Dubai" },
+                { href: "/services/nextjs-developer-dubai", label: "Next.js Developer" },
+                { href: "/services/wordpress-developer-dubai", label: "WordPress Developer" },
+                { href: "/services/app-developer-dubai", label: "App Developer Dubai" },
+                { href: "/services/flutter-developer-dubai", label: "Flutter Developer" },
+                { href: "/services/seo-freelancer-dubai", label: "SEO Consultant Dubai" },
+                { href: "/services/ai-developer-dubai", label: "AI Developer Dubai" },
+              ].map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="chip hover:border-cyan-400/50 hover:text-(--foreground) transition-colors"
+                >
+                  {item.label} →
+                </Link>
+              ))}
+            </div>
+          </div>
+          <Link
+            href="/services"
+            className="shrink-0 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-4 py-2 font-mono text-xs font-semibold text-(--accent) hover:bg-cyan-400/20 transition-colors text-center"
+          >
+            All Services →
+          </Link>
+        </div>
+      </Reveal>
     </section>
   );
 }
@@ -1176,8 +1354,8 @@ function ContactSection({
 }
 
 function AEOFAQSection({ t }: { t: UIStrings }) {
-  const [isSectionOpen, setIsSectionOpen] = useState<boolean>(false);
-  const [openIndices, setOpenIndices] = useState<number[]>([0]);
+  const [isSectionOpen, setIsSectionOpen] = useState<boolean>(true);
+  const [openIndices, setOpenIndices] = useState<number[]>([0, 1, 2]);
 
   const toggleQuestion = (i: number) => {
     setOpenIndices((prev) =>
@@ -1193,26 +1371,8 @@ function AEOFAQSection({ t }: { t: UIStrings }) {
     }
   };
 
-  const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: HOMEPAGE_FAQS.map((faq) => ({
-      "@type": "Question",
-      name: faq.question,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: faq.answer,
-      },
-    })),
-  };
-
   return (
     <section id="faq" className="mx-auto max-w-6xl scroll-mt-24 px-5 py-10 sm:py-14">
-      {/* FAQ Schema for AEO & Google Rich Results */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
 
       {/* Expandable Section Header Card */}
       <Reveal>
@@ -1357,11 +1517,13 @@ function AEOFAQSection({ t }: { t: UIStrings }) {
                         ↓
                       </span>
                     </button>
-                    {isOpen && (
-                      <div className="px-5 pb-5 pt-1 text-xs sm:text-sm leading-relaxed text-(--muted) border-t border-(--border)/50 bg-(--surface-2)/40 animate-in fade-in slide-in-from-top-1 duration-200">
-                        <p>{faq.answer}</p>
-                      </div>
-                    )}
+                    <div
+                      className={`px-5 pb-5 pt-1 text-xs sm:text-sm leading-relaxed text-(--muted) border-t border-(--border)/50 bg-(--surface-2)/40 ${
+                        isOpen ? "animate-in fade-in slide-in-from-top-1 duration-200" : "hidden"
+                      }`}
+                    >
+                      <p>{faq.answer}</p>
+                    </div>
                   </div>
                 );
               })}
@@ -1390,9 +1552,9 @@ function GEOEntitySummarySection() {
           <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-(--border)/70 pb-3">
             <div className="flex items-center gap-2">
               <span className="size-2 rounded-full bg-emerald-400" />
-              <h3 className="font-mono text-xs font-bold uppercase tracking-wider text-(--foreground)">
+              <h2 className="font-mono text-xs font-bold uppercase tracking-wider text-(--foreground)">
                 Professional Entity &amp; Verified Summary
-              </h3>
+              </h2>
             </div>
             <span className="font-mono text-[10px] text-(--accent) rounded-full bg-cyan-500/10 px-2.5 py-0.5 border border-cyan-500/20">
               Dubai, UAE &amp; Global Availability

@@ -5,7 +5,7 @@ import { MARKETING_FAQS } from "@/lib/marketing-content";
 import Reveal from "@/components/reveal";
 
 export default function MarketingFAQ() {
-  const [isSectionOpen, setIsSectionOpen] = useState<boolean>(false);
+  const [isSectionOpen, setIsSectionOpen] = useState<boolean>(true);
   const [openIndices, setOpenIndices] = useState<number[]>([0]);
 
   const toggleQuestion = (i: number) => {
@@ -125,11 +125,13 @@ export default function MarketingFAQ() {
                       ↓
                     </span>
                   </button>
-                  {isOpen && (
-                    <div className="px-5 sm:px-6 pb-6 pt-1 text-xs sm:text-sm leading-relaxed text-(--muted) border-t border-(--border)/50 bg-(--surface-2)/40 animate-in fade-in slide-in-from-top-1 duration-200">
-                      <p>{faq.answer}</p>
-                    </div>
-                  )}
+                  <div
+                    className={`px-5 sm:px-6 pb-6 pt-1 text-xs sm:text-sm leading-relaxed text-(--muted) border-t border-(--border)/50 bg-(--surface-2)/40 ${
+                      isOpen ? "animate-in fade-in slide-in-from-top-1 duration-200" : "hidden"
+                    }`}
+                  >
+                    <p>{faq.answer}</p>
+                  </div>
                 </div>
               );
             })}

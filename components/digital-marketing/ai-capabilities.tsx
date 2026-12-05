@@ -1,5 +1,3 @@
-"use client";
-
 import { AI_CORE_PILLS, AI_SKILL_CLUSTERS } from "@/lib/marketing-content";
 import Reveal from "@/components/reveal";
 

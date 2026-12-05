@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ServiceLandingPage from "@/components/service-landing-page";
 import { getServicePage, SERVICE_PAGES, SITE_URL } from "@/lib/service-pages";
+import { AUTHOR, SITE_NAME } from "@/lib/site";
 
 export const dynamicParams = false;
 
@@ -9,7 +10,9 @@ export function generateStaticParams() {
   return SERVICE_PAGES.map(({ slug }) => ({ slug }));
 }
 
-export async function generateMetadata({ params }: PageProps<"/services/[slug]">): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: PageProps<"/services/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const service = getServicePage(slug);
   if (!service) return {};
@@ -24,7 +27,7 @@ export async function generateMetadata({ params }: PageProps<"/services/[slug]">
       title: service.metaTitle,
       description: service.metaDescription,
       url: pageUrl,
-      siteName: "Stibin Augustine Portfolio",
+      siteName: SITE_NAME,
       locale: "en_AE",
       type: "website",
     },
@@ -36,7 +39,9 @@ export async function generateMetadata({ params }: PageProps<"/services/[slug]">
   };
 }
 
-export default async function ServicePage({ params }: PageProps<"/services/[slug]">) {
+export default async function ServicePage({
+  params,
+}: PageProps<"/services/[slug]">) {
   const { slug } = await params;
   const service = getServicePage(slug);
   if (!service) notFound();
@@ -49,8 +54,18 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-          { "@type": "ListItem", position: 2, name: "Services", item: `${SITE_URL}/services` },
-          { "@type": "ListItem", position: 3, name: service.shortTitle, item: pageUrl },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Services",
+            item: `${SITE_URL}/services`,
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: service.shortTitle,
+            item: pageUrl,
+          },
         ],
       },
       {
@@ -68,7 +83,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
         availableChannel: {
           "@type": "ServiceChannel",
           serviceUrl: pageUrl,
-          servicePhone: "+971565564136",
+          servicePhone: AUTHOR.phone,
         },
       },
       {
@@ -87,7 +102,9 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
       />
       <ServiceLandingPage service={service} />
     </>

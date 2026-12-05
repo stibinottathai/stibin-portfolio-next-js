@@ -149,11 +149,11 @@ export default function DeveloperMarketer() {
         <Reveal delay={350} className="mt-6 sm:mt-8">
           <div className="card relative overflow-hidden p-5 sm:p-6 text-center bg-(--surface-2)/60 border-cyan-400/30 shadow-xl">
             <div className="absolute inset-0 -z-10 bg-gradient-to-r from-cyan-500/10 via-indigo-500/10 to-fuchsia-500/10 opacity-70" />
-            <h4 className="text-xl sm:text-2xl font-bold tracking-tight text-(--foreground)">
+            <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-(--foreground)">
               <span className="text-gradient">
                 {DEVELOPER_ADVANTAGE.centralConnection}
               </span>
-            </h4>
+            </h3>
             <p className="mt-2.5 max-w-2xl mx-auto text-xs sm:text-sm text-(--muted) leading-relaxed">
               {DEVELOPER_ADVANTAGE.centralDescription}
             </p>

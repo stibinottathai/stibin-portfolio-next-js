@@ -29,9 +29,9 @@ export default function SiteFooter({ variant = "main" }: FooterProps) {
                 />
               </span>
               <div>
-                <h3 className="text-base font-bold text-(--foreground) tracking-tight group-hover:text-cyan-400 dark:group-hover:text-cyan-300 transition-colors">
+                <p className="text-base font-bold text-(--foreground) tracking-tight group-hover:text-cyan-400 dark:group-hover:text-cyan-300 transition-colors">
                   Stibin Augustine
-                </h3>
+                </p>
                 <p className="font-mono text-[11px] text-(--accent)">
                   Developer &amp; Digital Marketer
                 </p>
@@ -115,6 +115,16 @@ export default function SiteFooter({ variant = "main" }: FooterProps) {
               <li>
                 <Link href="/services/app-developer-dubai" className="hover:text-(--foreground) transition-colors inline-block py-0.5">
                   App Developer Dubai
+                </Link>
+              </li>
+              <li>
+                <Link href="/services/seo-freelancer-dubai" className="hover:text-(--foreground) transition-colors inline-block py-0.5">
+                  SEO Consultant Dubai
+                </Link>
+              </li>
+              <li>
+                <Link href="/services/ai-developer-dubai" className="hover:text-(--foreground) transition-colors inline-block py-0.5">
+                  AI Developer Dubai
                 </Link>
               </li>
               <li>

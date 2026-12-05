@@ -152,8 +152,8 @@ export const CORE_SERVICES: ServiceItem[] = [
       "AI-Assisted Web & Mobile Features",
     ],
     tech: ["OpenAI API", "LLMs", "AI Agents", "Python", "Prompt Engineering"],
-    link: "/digital-marketing#ai-stack",
-    linkText: "Explore AI Capabilities →",
+    link: "/services/ai-developer-dubai",
+    linkText: "Explore AI Development →",
   },
   {
     id: "digital-marketing-seo",
