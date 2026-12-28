@@ -268,7 +268,7 @@ export const DEFAULT_CONTENT: PortfolioContent = {
     summary:
       "I’m a Dubai-based AI Engineer and AI Forward Deployed Engineer. I work directly with teams to understand a process, build a prototype around their data, and bring it into production. For DocuAgent, I connected document search to a conversational assistant that cites its sources.",
     stats: [
-      { value: "4+", label: "Years Hands-On Experience" },
+      { value: "5", label: "Years Hands-On Experience" },
       { value: "15+", label: "Apps & Web Platforms Shipped" },
       { value: "#1", label: "Google Organic Rankings Achieved" },
       { value: "100%", label: "Dubai & Global Client Availability" },
@@ -598,7 +598,17 @@ export function mergeWithDefaults(
         ? data.hero.photoUrl
         : DEFAULT_CONTENT.hero.photoUrl,
     },
-    about: { ...DEFAULT_CONTENT.about, ...data.about },
+    about: {
+      ...DEFAULT_CONTENT.about,
+      ...data.about,
+      summary: data.about?.summary?.replace(/\b4\+? years\b/gi, "5 years")
+        ?? DEFAULT_CONTENT.about.summary,
+      stats: (data.about?.stats ?? DEFAULT_CONTENT.about.stats).map((stat) =>
+        /^4\+?$/.test(stat.value) && /year|experience/i.test(stat.label)
+          ? { ...stat, value: "5" }
+          : stat
+      ),
+    },
     skills: data.skills ?? DEFAULT_CONTENT.skills,
     // Migrate the previous current role from Firestore and cached profiles.
     experience: data.experience?.map((job) =>

@@ -73,7 +73,7 @@ export const SERVICE_PAGES: ServicePageData[] = [
     description:
       "Custom, search-ready websites and web applications for Dubai businesses—from fast marketing sites to secure full-stack platforms built to convert visitors into leads.",
     summary:
-      "Stibin Augustine is a Dubai-based freelance web developer with 4+ years of hands-on experience shipping business websites, SaaS platforms, client portals, and e-commerce builds. Every project combines semantic HTML, server-rendered technical SEO, mobile-first Core Web Vitals, and conversion-focused UX so your website ranks on Google and generates qualified freelance or B2B enquiries without agency overhead.",
+      "Stibin Augustine is a Dubai-based freelance web developer with 5 years of hands-on experience shipping business websites, SaaS platforms, client portals, and e-commerce builds. Every project combines semantic HTML, server-rendered technical SEO, mobile-first Core Web Vitals, and conversion-focused UX so your website ranks on Google and generates qualified freelance or B2B enquiries without agency overhead.",
     keywords: [
       "freelance web developer Dubai",
       "web developer in Dubai",
@@ -187,7 +187,7 @@ export const SERVICE_PAGES: ServicePageData[] = [
       "Tailwind CSS",
     ],
     proofPoints: [
-      "4+ years of production full-stack web and mobile engineering",
+      "5 years of production full-stack web and mobile engineering",
       "Built Brandovastudio.com, ranking #1 on Google for high-intent commercial queries",
       "Shipped ReVault (9-category e-commerce), Daily Updates News, and ATS AI CV Builder",
       "Based in Bur Dubai with direct availability across Dubai, UAE, and remote clients",
@@ -567,11 +567,11 @@ export const SERVICE_PAGES: ServicePageData[] = [
     shortTitle: "Mobile App Development",
     metaTitle: "Freelance App Developer in Dubai | iOS & Android | Stibin",
     metaDescription:
-      "Hire a freelance mobile app developer in Dubai with 4+ years building iOS & Android Flutter apps, startup MVPs, fintech, and enterprise mobile products.",
+      "Hire a freelance mobile app developer in Dubai with 5 years of software development experience building iOS & Android Flutter apps, startup MVPs, fintech, and enterprise mobile products.",
     description:
       "End-to-end iOS and Android mobile app development in Dubai—from startup MVPs to secure fintech and enterprise workforce applications.",
     summary:
-      "I am a freelance mobile app developer in Dubai with 4+ years of production experience building cross-platform iOS and Android applications using Flutter, Dart, Firebase, and REST APIs. My shipped work includes an enterprise HR app for the Qatar Olympic Committee and a UAE cross-border fintech remittance platform with KYC and payment integrations—giving startups and businesses reliable delivery without hiring two separate native teams.",
+      "I am a freelance mobile app developer in Dubai with 5 years of production experience building cross-platform iOS and Android applications using Flutter, Dart, Firebase, and REST APIs. My shipped work includes an enterprise HR app for the Qatar Olympic Committee and a UAE cross-border fintech remittance platform with KYC and payment integrations—giving startups and businesses reliable delivery without hiring two separate native teams.",
     keywords: [
       "freelance app developer Dubai",
       "mobile app developer Dubai",
@@ -685,7 +685,7 @@ export const SERVICE_PAGES: ServicePageData[] = [
       "iOS & Android",
     ],
     proofPoints: [
-      "4+ years specialized in Flutter cross-platform mobile development",
+      "5 years in software development, specializing in cross-platform Flutter apps",
       "Delivered Khadoom enterprise HR app for the Qatar Olympic Committee",
       "Co-developed LM Pay UAE cross-border remittance platform (10+ countries)",
       "Built QuickReceipt, Smart Wallet AI, Shop Ledger, and Site Ledger apps",
@@ -733,11 +733,11 @@ export const SERVICE_PAGES: ServicePageData[] = [
     shortTitle: "Flutter Development",
     metaTitle: "Freelance Flutter Developer in Dubai, UAE | Stibin Augustine",
     metaDescription:
-      "Senior freelance Flutter developer in Dubai with 4+ years building iOS, Android & web apps using Riverpod, Bloc, Clean Architecture and Firebase.",
+      "Senior freelance Flutter developer in Dubai with 5 years of software development experience building iOS, Android & web apps using Riverpod, Bloc, Clean Architecture and Firebase.",
     description:
       "Senior Flutter engineering for startups and enterprise teams—clean architecture, Riverpod/Bloc state management, reusable design systems, and rock-solid API layers.",
     summary:
-      "With 4+ years of focused Flutter experience across enterprise GovTech and UAE fintech, I build Flutter applications that stay fast and maintainable as teams and features grow. From architecting 30+ reusable responsive components for the Qatar Olympic Committee to optimizing startup speed and token security on LM Pay, I help companies ship reliable Flutter Mobile and Web products without technical debt.",
+      "With 5 years in software development and Flutter projects across enterprise GovTech and UAE fintech, I build Flutter applications that stay fast and maintainable as teams and features grow. From architecting 30+ reusable responsive components for the Qatar Olympic Committee to optimizing startup speed and token security on LM Pay, I help companies ship reliable Flutter Mobile and Web products without technical debt.",
     keywords: [
       "Flutter developer Dubai",
       "freelance Flutter developer Dubai",
@@ -851,7 +851,7 @@ export const SERVICE_PAGES: ServicePageData[] = [
       "Clean Architecture",
     ],
     proofPoints: [
-      "4+ years professional Flutter experience (App Station / Applab, Active Lobby, Tazy Solutions)",
+      "5 years in software development, including Flutter projects (App Station / Applab, Active Lobby, Tazy Solutions)",
       "Built 30+ reusable responsive Flutter Mobile & Web components (~25% faster feature delivery)",
       "Production experience with Riverpod, Bloc, Provider, MVVM, and Clean Architecture",
       "Delivered government enterprise HR (Khadoom) and UAE remittance (LM Pay) apps",
@@ -872,7 +872,7 @@ export const SERVICE_PAGES: ServicePageData[] = [
       {
         question: "Who is a Flutter developer in Dubai with enterprise experience?",
         answer:
-          "Stibin Augustine is a Dubai-based Flutter engineer with 4+ years of production experience, including Khadoom for the Qatar Olympic Committee and the LM Pay UAE cross-border remittance platform.",
+          "Stibin Augustine is a Dubai-based Flutter engineer with 5 years of production experience, including Khadoom for the Qatar Olympic Committee and the LM Pay UAE cross-border remittance platform.",
       },
       {
         question: "Which Flutter state management libraries do you work with?",
@@ -1185,7 +1185,7 @@ export const SERVICE_PAGES: ServicePageData[] = [
     proofPoints: [
       "Built ATS AI CV Builder and Smart Wallet AI Expense Tracker",
       "Intel & Digital India AI Aware + AI Appreciate 2025 certified",
-      "4+ years shipping full-stack Next.js web apps and Flutter mobile apps",
+      "5 years in software development, including Next.js web apps and Flutter mobile apps",
       "Available in Dubai, UAE and remotely for startups and businesses",
     ],
     relatedWork: [

@@ -127,7 +127,7 @@ export default async function Image() {
             paddingTop: "24px",
           }}
         >
-          {["4+ Years Hands-On", "#1 Google Rankings", "Enterprise GovTech & Fintech", "AI Automations"].map(
+          {["5 Years Hands-On", "#1 Google Rankings", "Enterprise GovTech & Fintech", "AI Automations"].map(
             (badge) => (
               <div
                 key={badge}

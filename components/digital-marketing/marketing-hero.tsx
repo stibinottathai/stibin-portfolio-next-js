@@ -264,7 +264,7 @@ export default function MarketingHero() {
                 Digital Marketing, SEO &amp; Paid Ads Expert
               </p>
               <p className="mt-2 text-xs text-(--muted) max-w-xs mx-auto leading-relaxed">
-                4+ years experience · Based in Dubai, UAE · Specialized in organic search (#1 Google rank), Google Ads, Meta Ads &amp; full-stack web engineering.
+                5 years of experience · Based in Dubai, UAE · Specialized in organic search (#1 Google rank), Google Ads, Meta Ads &amp; full-stack web engineering.
               </p>
 
               {/* Action Buttons */}
