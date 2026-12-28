@@ -23,7 +23,7 @@ export const STRINGS = {
     },
     sections: {
       aboutKicker: "01 · About",
-      aboutTitle: "Engineering Software & Search Growth",
+      aboutTitle: "From workflow to working software",
       servicesKicker: "02 · Core Services",
       servicesTitle: "What I Build & Optimize",
       skillsKicker: "03 · Tech & Marketing Arsenal",
@@ -31,7 +31,7 @@ export const STRINGS = {
       experienceKicker: "04 · Experience",
       experienceTitle: "Professional Track Record",
       projectsKicker: "05 · Projects",
-      projectsTitle: "Featured Platforms & Apps",
+      projectsTitle: "Selected projects",
       certificationsKicker: "06 · Certifications",
       certificationsTitle: "Licenses & Verified Credentials",
       educationKicker: "07 · Education",

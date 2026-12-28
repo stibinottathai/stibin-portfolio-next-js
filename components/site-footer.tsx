@@ -19,8 +19,8 @@ export default function SiteFooter({ variant = "main" }: FooterProps) {
               <span className="rounded-full bg-gradient-to-br from-cyan-400 via-indigo-400 to-fuchsia-400 p-[2px]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/avatar.svg"
-                  alt="Stibin Augustine — Full-Stack Developer & Digital Marketing Specialist in Dubai"
+                  src="/stibin.jpg"
+                  alt="Stibin Augustine — AI Engineer & AI Forward Deployed Engineer in Dubai"
                   width={40}
                   height={40}
                   loading="lazy"
@@ -33,13 +33,13 @@ export default function SiteFooter({ variant = "main" }: FooterProps) {
                   Stibin Augustine
                 </p>
                 <p className="font-mono text-[11px] text-(--accent)">
-                  Developer &amp; Digital Marketer
+                  AI Engineer &amp; AI Forward Deployed Engineer
                 </p>
               </div>
             </Link>
 
             <p className="text-xs sm:text-sm leading-relaxed text-(--muted) max-w-sm">
-              Building production-grade web and mobile applications while engineering high-intent organic search rankings, AI discoverability, and scalable paid advertising.
+              I build AI assistants, web platforms and Flutter apps, and help businesses reach customers through SEO and digital marketing.
             </p>
 
             {/* Live Availability Status */}

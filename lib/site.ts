@@ -8,7 +8,7 @@ export const AUTHOR = {
   name: "Stibin Augustine",
   givenName: "Stibin",
   familyName: "Augustine",
-  jobTitle: "Freelance Full-Stack Developer, Flutter Engineer & Digital Marketer",
+  jobTitle: "AI Engineer & AI Forward Deployed Engineer",
   email: "stibinaugustine3047@gmail.com",
   phone: "+971565564136",
   phoneDisplay: "+971 56 556 4136",

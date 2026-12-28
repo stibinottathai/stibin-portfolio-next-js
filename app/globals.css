@@ -284,3 +284,8 @@ main > section:not(#top) {
   color: var(--muted);
   margin-bottom: 0.35rem;
 }
+
+/* Preserve the top of the portrait in circular profile frames. */
+img[src="/stibin.jpg"] {
+  object-position: center top;
+}

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import ChatWidget from '@/components/chat-widget';
-import WhatsAppButton from "@/components/whatsapp-button";
 import { AUTHOR, SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
@@ -18,11 +17,11 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Freelance Developer & Digital Marketer Dubai | Stibin",
+    default: "Stibin Augustine | AI Engineer in Dubai",
     template: "%s | Stibin Augustine",
   },
   description:
-    "Hire Stibin Augustine, a freelance Next.js web, WordPress & Flutter app developer and SEO, AEO, GEO, Google Ads & Meta Ads specialist in Dubai, UAE.",
+    "Stibin Augustine is an AI Engineer and AI Forward Deployed Engineer in Dubai building document assistants, web platforms and Flutter apps.",
   keywords: [
     "Stibin Augustine",
     "freelance full stack developer Dubai",
@@ -32,6 +31,8 @@ export const metadata: Metadata = {
     "Flutter developer Dubai",
     "freelance app developer UAE",
     "AI developer Dubai",
+    "AI Engineer Dubai",
+    "AI Forward Deployed Engineer Dubai",
     "SEO freelancer Dubai",
     "digital marketing freelancer Dubai",
     "AEO GEO consultant Dubai",
@@ -47,9 +48,9 @@ export const metadata: Metadata = {
     telephone: false,
   },
   openGraph: {
-    title: "Freelance Developer & Digital Marketer in Dubai | Stibin Augustine",
+    title: "Stibin Augustine | AI Engineer in Dubai",
     description:
-      "Full-Stack Web & Flutter Mobile Developer and SEO / Digital Marketing Specialist based in Bur Dubai, UAE. Available for freelance projects and consulting.",
+      "Stibin Augustine is an AI Engineer and AI Forward Deployed Engineer in Dubai building document assistants, web platforms and Flutter apps.",
     url: SITE_URL,
     siteName: SITE_NAME,
     locale: "en_AE",
@@ -57,9 +58,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Freelance Developer & Digital Marketer in Dubai | Stibin Augustine",
+    title: "Stibin Augustine | AI Engineer in Dubai",
     description:
-      "Freelance Next.js, WordPress & Flutter Developer and SEO / Digital Marketing Specialist in Dubai, UAE.",
+      "Stibin Augustine is an AI Engineer and AI Forward Deployed Engineer in Dubai building document assistants, web platforms and Flutter apps.",
     creator: "@stibinaugustine",
   },
   robots: {
@@ -105,7 +106,7 @@ const rootStructuredData = {
       familyName: AUTHOR.familyName,
       jobTitle: AUTHOR.jobTitle,
       description:
-        "Freelance Full-Stack Developer, Flutter Mobile App Engineer, and Digital Marketing Specialist based in Bur Dubai, Dubai, UAE with 4+ years of hands-on experience.",
+        "Stibin Augustine is an AI Engineer and AI Forward Deployed Engineer in Dubai building document assistants, web platforms and Flutter apps.",
       url: SITE_URL,
       image: `${SITE_URL}/icon-512.png`,
       email: `mailto:${AUTHOR.email}`,
@@ -122,6 +123,10 @@ const rootStructuredData = {
         { "@type": "Country", name: "United Arab Emirates" },
       ],
       knowsAbout: [
+        "AI Engineering",
+        "Forward Deployed Engineering",
+        "Retrieval-Augmented Generation",
+        "LangChain",
         "Full-Stack Web Development",
         "Next.js",
         "React.js",
@@ -149,7 +154,7 @@ const rootStructuredData = {
       worksFor: {
         "@type": "Organization",
         "@id": `${SITE_URL}/#business`,
-        name: "Stibin Augustine — Freelance Development & Digital Marketing",
+        name: "Stibin Augustine — AI Engineering, Software Development & Digital Marketing",
       },
     },
     {
@@ -188,7 +193,7 @@ const rootStructuredData = {
       url: SITE_URL,
       name: SITE_NAME,
       description:
-        "Official portfolio and freelance services website of Stibin Augustine, Full-Stack Developer, Flutter Engineer & Digital Marketing Specialist in Dubai, UAE.",
+        "Stibin Augustine is an AI Engineer and AI Forward Deployed Engineer in Dubai building document assistants, web platforms and Flutter apps.",
       publisher: {
         "@id": `${SITE_URL}/#person`,
       },
@@ -225,7 +230,6 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col" suppressHydrationWarning>
         <div className="scroll-progress" aria-hidden="true" />
         {children}
-        <WhatsAppButton />
         <ChatWidget />
       </body>
     </html>

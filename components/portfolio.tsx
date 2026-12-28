@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import WhatsAppButton from "@/components/whatsapp-button";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -15,53 +16,6 @@ import {
 import { STRINGS, type UIStrings } from "@/lib/i18n";
 import Reveal from "./reveal";
 import SiteFooter from "./site-footer";
-
-/* ------------------------------------------------------------------ */
-/* Typing effect for hero roles                                        */
-/* ------------------------------------------------------------------ */
-
-function TypedRoles({ roles }: { roles: string[] }) {
-  const [text, setText] = useState(roles[0] ?? "");
-  const [roleIndex, setRoleIndex] = useState(0);
-  const [deleting, setDeleting] = useState(false);
-
-  useEffect(() => {
-    if (roles.length === 0) return;
-    const current = roles[roleIndex % roles.length];
-    let timeout: ReturnType<typeof setTimeout>;
-
-    if (!deleting && text === current) {
-      timeout = setTimeout(() => setDeleting(true), 2200);
-    } else if (deleting && text === "") {
-      timeout = setTimeout(() => {
-        setDeleting(false);
-        setRoleIndex((i) => (i + 1) % roles.length);
-      }, 0);
-    } else {
-      timeout = setTimeout(
-        () =>
-          setText(
-            deleting
-              ? current.slice(0, text.length - 1)
-              : current.slice(0, text.length + 1),
-          ),
-        deleting ? 35 : 65,
-      );
-    }
-    return () => clearTimeout(timeout);
-  }, [text, deleting, roleIndex, roles]);
-
-  return (
-    <span className="text-gradient font-semibold">
-      {text}
-      <span className="caret" />
-    </span>
-  );
-}
-
-/* ------------------------------------------------------------------ */
-/* Theme + language toggles                                            */
-/* ------------------------------------------------------------------ */
 
 function SunIcon({ className = "size-3.5" }: { className?: string }) {
   return (
@@ -176,7 +130,7 @@ function Nav({
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-(--border) bg-(--background)/80 backdrop-blur-xl">
-      <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
+      <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-3 sm:px-5">
         {/* Brand / Profile */}
         <div className="flex items-center gap-3">
           <a href="#top" className="flex items-center gap-2.5 sm:gap-3 group">
@@ -184,7 +138,7 @@ function Nav({
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={photoUrl || "/avatar.svg"}
-                alt={`Profile of ${name} — Full-Stack Developer & Digital Marketer in Dubai`}
+                alt={`Profile of ${name} — AI Engineer in Dubai`}
                 width={40}
                 height={40}
                 decoding="async"
@@ -202,14 +156,14 @@ function Nav({
                 {name}
               </span>
               <span className="font-mono text-[9px] tracking-wider uppercase font-semibold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-indigo-400 to-fuchsia-400 dark:from-cyan-300 dark:via-indigo-300 dark:to-fuchsia-300">
-                Full-Stack &amp; Digital Marketing · Dubai
+                AI Engineer · Dubai
               </span>
             </div>
           </a>
         </div>
 
         {/* Center Streamlined Desktop Nav Links (Floating Glass Pill) */}
-        <div className="hidden md:flex items-center gap-1 rounded-full border border-(--border) bg-(--surface-2)/60 p-1 backdrop-blur dark:border-cyan-500/30 dark:bg-slate-900/85 dark:backdrop-blur-xl">
+        <div className="hidden min-[1100px]:flex items-center gap-1 rounded-full border border-(--border) bg-(--surface-2)/60 p-1 backdrop-blur dark:border-cyan-500/30 dark:bg-slate-900/85 dark:backdrop-blur-xl">
           {links.map((l) => (
             <Link
               key={l.href}
@@ -222,7 +176,7 @@ function Nav({
         </div>
 
         {/* Right Desktop Actions */}
-        <div className="hidden items-center gap-3 md:flex">
+        <div className="hidden items-center gap-3 min-[1100px]:flex">
           <Link
             href="/digital-marketing"
             className="inline-flex items-center gap-1.5 rounded-full border border-(--border) bg-(--chip-bg) px-3.5 py-1.5 font-mono text-[11px] font-medium text-(--muted) transition-all hover:border-cyan-400 hover:text-(--foreground) dark:border-cyan-500/40 dark:bg-cyan-950/40 dark:text-cyan-200 dark:hover:border-cyan-300"
@@ -231,18 +185,20 @@ function Nav({
             Marketing &amp; SEO →
           </Link>
 
+          <WhatsAppButton />
           <ThemeToggle />
 
           <a
             href="#contact"
-            className="rounded-full bg-gradient-to-r from-cyan-400 via-indigo-500 to-fuchsia-500 px-4.5 py-1.5 text-xs font-semibold text-slate-950 transition-all hover:scale-[1.04]"
+            className="rounded-full bg-cyan-300 px-4.5 py-1.5 text-xs font-semibold text-slate-950 transition-all hover:scale-[1.04]"
           >
             {t.nav.hireMe}
           </a>
         </div>
 
         {/* Mobile Actions */}
-        <div className="flex items-center gap-2 md:hidden">
+        <div className="flex shrink-0 items-center gap-1 min-[360px]:gap-2 min-[1100px]:hidden">
+          <WhatsAppButton />
           <ThemeToggle />
           <button
             className="flex size-9 items-center justify-center rounded-lg border border-(--border) bg-(--card-bg) text-(--foreground) dark:border-cyan-500/40 dark:bg-slate-900/80 dark:text-cyan-200"
@@ -256,7 +212,7 @@ function Nav({
 
       {/* Mobile Drawer Menu */}
       {open && (
-        <div className="border-t border-(--border) bg-(--background)/95 px-5 py-4 backdrop-blur-xl md:hidden animate-in slide-in-from-top-2 duration-200 dark:bg-slate-950/95 dark:border-cyan-500/25">
+        <div className="border-t border-(--border) bg-(--background)/95 px-5 py-4 backdrop-blur-xl min-[1100px]:hidden animate-in slide-in-from-top-2 duration-200 dark:bg-slate-950/95 dark:border-cyan-500/25">
           <div className="flex flex-col space-y-2.5">
             {links.map((l) => (
               <Link
@@ -314,124 +270,76 @@ function SectionHeading({ kicker, title }: { kicker: string; title: string }) {
 
 function Hero({ content, t }: { content: PortfolioContent; t: UIStrings }) {
   const { hero } = content;
+  const [first, ...last] = hero.name.split(" ");
+  const portrait = hero.photoUrl && hero.photoUrl !== "/avatar.svg";
   return (
-    <section id="top" className="relative overflow-hidden pt-28 pb-10 sm:pt-36 sm:pb-14">
-      {/* Aurora background */}
-      <div className="absolute inset-0 -z-10">
-        <div className="aurora absolute -top-20 left-[10%] size-[420px] bg-cyan-500/60" />
-        <div
-          className="aurora absolute top-40 right-[5%] size-[380px] bg-indigo-500/60"
-          style={{ animationDelay: "-5s" }}
-        />
-        <div
-          className="aurora absolute -bottom-32 left-[40%] size-[350px] bg-fuchsia-500/40"
-          style={{ animationDelay: "-9s" }}
-        />
-      </div>
-
-      <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 lg:grid-cols-[1fr_auto] lg:gap-14">
-        <div>
-          <Reveal eager>
-            <span className="mb-6 inline-flex items-center gap-2 rounded-full border border-emerald-400/25 bg-emerald-400/10 px-4 py-1.5 text-xs font-medium text-emerald-700 dark:text-emerald-300">
-              <span className="relative flex size-2">
-                <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-60" />
-                <span className="relative inline-flex size-2 rounded-full bg-emerald-400" />
-              </span>
-              {hero.availability}
-            </span>
-          </Reveal>
-
-          <Reveal eager>
-            <h1 className="max-w-4xl text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.08]">
-              <span>{t.hero.greeting} </span>
-              <span className="text-gradient">{hero.name}</span>
-            </h1>
-            <p className="mt-3 font-mono text-xs sm:text-sm font-semibold tracking-wide text-(--accent)">
-              Freelance Full-Stack Web Developer · Flutter App Engineer · SEO &amp; Digital Marketer in Dubai, UAE
-            </p>
-          </Reveal>
-
-          <Reveal eager>
-            <p className="mt-5 text-xl text-(--muted) sm:text-2xl">
-              <TypedRoles roles={hero.roles} />
-            </p>
-          </Reveal>
-
-          <Reveal eager>
-            <p className="mt-6 max-w-2xl text-base leading-relaxed text-(--muted) sm:text-lg">
-              {hero.tagline}
-            </p>
-          </Reveal>
-
-          <Reveal eager>
-            <div className="mt-9 flex flex-wrap items-center gap-4">
-              <a
-                href="#projects"
-                className="rounded-full bg-gradient-to-r from-cyan-400 to-indigo-400 px-7 py-3 text-sm font-semibold text-slate-950 shadow-lg shadow-cyan-500/20 transition-transform hover:scale-[1.03]"
-              >
-                {t.hero.viewWork}
-              </a>
-              <a
-                href="#contact"
-                className="rounded-full border border-(--border) px-7 py-3 text-sm font-semibold transition-colors hover:border-cyan-400/40 hover:text-(--accent)"
-              >
-                {t.hero.getInTouch}
-              </a>
-              {hero.resumeUrl && (
-                <a
-                  href={hero.resumeUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="text-sm font-medium text-(--muted) underline-offset-4 hover:text-(--foreground) hover:underline"
-                >
-                  {t.hero.downloadCV}
-                </a>
-              )}
-            </div>
-          </Reveal>
-
-          <Reveal eager>
-            <div className="mt-12 flex flex-wrap gap-x-8 gap-y-3 text-sm text-(--muted)">
-              <span className="inline-flex items-center gap-2">
-                <span aria-hidden>📍</span> {hero.location}
-              </span>
-              <a
-                href={`mailto:${hero.email}`}
-                className="inline-flex items-center gap-2 transition-colors hover:text-(--accent)"
-              >
-                <span aria-hidden>✉️</span> {hero.email}
-              </a>
-              <a
-                href={`tel:${hero.phone.replace(/\s/g, "")}`}
-                className="inline-flex items-center gap-2 transition-colors hover:text-(--accent)"
-              >
-                <span aria-hidden>📞</span> {hero.phone}
-              </a>
-            </div>
-          </Reveal>
+    <section id="top" className="relative isolate overflow-hidden border-b border-(--border)">
+      <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 pt-28 pb-12 sm:pt-36 sm:pb-20 lg:grid-cols-[1.15fr_1fr]">
+        <div className="relative z-10">
+          <p className="flex items-center gap-3 text-xs font-medium tracking-wide text-muted">
+            <span className="size-2 rounded-full bg-emerald-400 ring-4 ring-emerald-400/10" />
+            {hero.availability}
+          </p>
+          <h1 className="mt-7 text-[clamp(3.4rem,14vw,6.6rem)] leading-[0.98] font-semibold tracking-[-0.065em]">
+            {first} <span className="block bg-linear-to-r from-accent to-accent-2 bg-clip-text pb-2 text-transparent">{last.join(" ")}</span>
+          </h1>
+          <h2 className="mt-5 text-[clamp(1rem,4.55vw,1.5rem)] font-medium tracking-tight">
+            <Link href="/services/ai-developer-dubai" className="hover:text-accent">AI Engineer</Link> <span className="hidden text-accent min-[360px]:inline">/</span>{" "}
+            <span className="inline-block">AI Forward Deployed Engineer</span>
+          </h2>
+          <p className="mt-4 max-w-lg text-base leading-relaxed text-muted sm:text-lg">
+            {!/\bAI\b|artificial intelligence/i.test(hero.tagline) && "My AI assistants answer questions using a team’s own documents and cite the sources. "}
+            {hero.tagline}
+          </p>
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <a href="#projects" className="rounded-full bg-cyan-300 px-3 py-3 text-sm font-semibold min-[360px]:px-5 text-slate-950 transition hover:bg-cyan-200">
+              {t.hero.viewWork} <span aria-hidden className="ml-2">↓</span>
+            </a>
+            <a href="#contact" className="rounded-full border border-(--border) bg-surface px-3 py-3 text-sm font-semibold min-[360px]:px-5 transition hover:border-accent">
+              {t.hero.getInTouch}
+            </a>
+            {hero.resumeUrl && <a href={hero.resumeUrl} target="_blank" rel="noreferrer" className="text-sm text-muted hover:text-accent">{t.hero.downloadCV} ↗</a>}
+          </div>
         </div>
-
-        {hero.photoUrl && (
-          <Reveal eager className="hidden lg:block">
-            <div className="group relative w-80">
-              <div className="absolute -inset-1.5 rounded-[2rem] bg-gradient-to-br from-cyan-400 via-indigo-400 to-fuchsia-400 opacity-50 blur-xl transition-opacity duration-500 group-hover:opacity-80" />
-              <div className="absolute -inset-px rounded-[2rem] bg-gradient-to-br from-cyan-400 via-indigo-400 to-fuchsia-400 opacity-70" />
-              {/* eslint-disable-next-line @next/next/no-img-element -- src can be a data URI or any external host set from the admin panel */}
-              <img
-                src={hero.photoUrl}
-                alt={`${hero.name} — Full-Stack Developer and Digital Marketer in Dubai, UAE`}
-                width={320}
-                height={400}
-                loading="lazy"
-                decoding="async"
-                className="relative aspect-4/5 w-full rounded-[2rem] object-cover"
-              />
-              <span className="absolute -end-3 -bottom-4 rounded-xl border border-(--border) bg-(--surface-2)/95 px-4 py-2 font-mono text-xs text-(--accent) shadow-lg backdrop-blur">
-                {hero.headline}
-              </span>
+        <div className="relative mx-auto aspect-square w-full max-w-[19rem] sm:max-w-[26rem] lg:max-w-[30rem]">
+          <div className="absolute inset-0 rounded-full bg-linear-to-br from-cyan-500/20 to-indigo-500/30 blur-3xl" />
+          <svg viewBox="-250 -250 500 500" aria-hidden="true" className="absolute inset-0 size-full">
+            <defs>
+              <linearGradient id="orbit" x1="0" x2="1" y1="0" y2="1">
+                <stop stopColor="var(--accent)" />
+                <stop offset=".52" stopColor="var(--accent-2)" />
+                <stop offset="1" stopColor="var(--accent-3)" />
+              </linearGradient>
+            </defs>
+            <circle r="239" fill="none" stroke="currentColor" opacity=".35" strokeDasharray="1 6" strokeWidth="3"/>
+            <g fill="none" stroke="url(#orbit)" strokeWidth=".95" className="motion-safe:animate-[spin_90s_linear_infinite]">
+              {Array.from({ length: 84 }, (_, i) => (
+                <ellipse key={i} rx={218} ry={portrait ? 151 : 74} transform={`rotate(${i * 2.15}) translate(${Math.round(17 * Math.sin(i * Math.PI / 14))} 0)`} opacity=".64" />
+              ))}
+            </g>
+            {[[0,-239],[207,119],[-207,119]].map(([x,y]) => <circle key={x} cx={x} cy={y} r="4" fill="var(--accent)" />)}
+          </svg>
+          {portrait ? (
+            /* eslint-disable-next-line @next/next/no-img-element -- CMS photos can be data URLs */
+            <img src={hero.photoUrl} alt={hero.name} className="absolute inset-[21%] size-[58%] rounded-full object-cover" />
+          ) : (
+            <span aria-hidden className="absolute inset-0 grid place-items-center font-mono text-3xl font-semibold tracking-tighter">{hero.name.split(" ").map(word => word[0]).join("")}</span>
+          )}
+        </div>
+      </div>
+      <div className="border-t border-(--border) bg-surface/60">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-6 lg:pr-24">
+          <div className="flex items-center gap-4">
+            <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-accent/10 text-accent">
+              <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v6h5M8 12h8M8 16h6"/></svg>
+            </span>
+            <div>
+              <h3 className="font-semibold">Ask Stibin AI</h3>
+              <p className="text-sm text-muted">Explore my CV. Ask about my AI projects, technical skills or work experience.</p>
             </div>
-          </Reveal>
-        )}
+          </div>
+          <button onClick={() => document.getElementById("agent-launcher")?.click()} className="cursor-pointer text-sm font-semibold text-accent hover:underline max-sm:ml-14">Ask about my CV ↗</button>
+        </div>
       </div>
     </section>
   );
@@ -454,6 +362,7 @@ function AboutSection({
       <div className="grid gap-10 lg:grid-cols-5">
         <Reveal direction="left" className="lg:col-span-3">
           <p className="text-base leading-relaxed text-(--muted) sm:text-lg">
+            {!/forward deployed/i.test(about.summary) && "As an AI Forward Deployed Engineer, I work with teams to identify a workflow, test a prototype with their data, and deploy it in the tools they use. "}
             {about.summary}
           </p>
         </Reveal>
@@ -482,7 +391,7 @@ function ServicesSection({ t }: { t: UIStrings }) {
         title={t.sections.servicesTitle}
       />
       <div className="grid gap-6 sm:grid-cols-2">
-        {CORE_SERVICES.map((srv, i) => (
+        {[...CORE_SERVICES].sort((a, b) => Number(b.id === "ai-solutions") - Number(a.id === "ai-solutions")).map((srv, i) => (
           <Reveal key={srv.id} delay={i * 90}>
             <div className="card card-hover flex h-full flex-col p-6 sm:p-7 justify-between">
               <div>
@@ -552,7 +461,7 @@ function ServicesSection({ t }: { t: UIStrings }) {
                 { href: "/services/app-developer-dubai", label: "App Developer Dubai" },
                 { href: "/services/flutter-developer-dubai", label: "Flutter Developer" },
                 { href: "/services/seo-freelancer-dubai", label: "SEO Consultant Dubai" },
-                { href: "/services/ai-developer-dubai", label: "AI Developer Dubai" },
+                { href: "/services/ai-developer-dubai", label: "AI Engineer Dubai" },
               ].map((item) => (
                 <Link
                   key={item.href}
@@ -576,8 +485,6 @@ function ServicesSection({ t }: { t: UIStrings }) {
   );
 }
 
-const SKILL_ICONS = ["📱", "🌐", "🗄️", "🛠️", "⚡", "🎯"];
-
 function SkillsSection({
   content,
   t,
@@ -596,7 +503,7 @@ function SkillsSection({
           <Reveal key={group.category} delay={i * 80}>
             <div className="card card-hover h-full p-6">
               <h3 className="mb-4 flex items-center gap-2.5 text-lg font-semibold">
-                <span aria-hidden>{SKILL_ICONS[i % SKILL_ICONS.length]}</span>
+                <span aria-hidden className="font-mono text-xs text-accent">0{i + 1} /</span>
                 {group.category}
               </h3>
               <div className="flex flex-wrap gap-2">
@@ -611,40 +518,6 @@ function SkillsSection({
         ))}
       </div>
 
-      <Reveal className="mt-6">
-        <div className="card flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 sm:p-6 border-cyan-500/20 bg-(--surface-2)/40">
-          <div>
-            <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-(--accent)">
-              Looking for a specific freelance specialist in Dubai?
-            </p>
-            <div className="mt-2 flex flex-wrap gap-2">
-              {[
-                { href: "/services/web-developer-dubai", label: "Web Developer Dubai" },
-                { href: "/services/nextjs-developer-dubai", label: "Next.js Developer" },
-                { href: "/services/wordpress-developer-dubai", label: "WordPress Developer" },
-                { href: "/services/app-developer-dubai", label: "App Developer Dubai" },
-                { href: "/services/flutter-developer-dubai", label: "Flutter Developer" },
-                { href: "/services/seo-freelancer-dubai", label: "SEO Consultant Dubai" },
-                { href: "/services/ai-developer-dubai", label: "AI Developer Dubai" },
-              ].map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className="chip hover:border-cyan-400/50 hover:text-(--foreground) transition-colors"
-                >
-                  {item.label} →
-                </Link>
-              ))}
-            </div>
-          </div>
-          <Link
-            href="/services"
-            className="shrink-0 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-4 py-2 font-mono text-xs font-semibold text-(--accent) hover:bg-cyan-400/20 transition-colors text-center"
-          >
-            All Services →
-          </Link>
-        </div>
-      </Reveal>
     </section>
   );
 }
@@ -704,40 +577,6 @@ function ExperienceSection({
         ))}
       </div>
 
-      <Reveal className="mt-6">
-        <div className="card flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 sm:p-6 border-cyan-500/20 bg-(--surface-2)/40">
-          <div>
-            <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-(--accent)">
-              Looking for a specific freelance specialist in Dubai?
-            </p>
-            <div className="mt-2 flex flex-wrap gap-2">
-              {[
-                { href: "/services/web-developer-dubai", label: "Web Developer Dubai" },
-                { href: "/services/nextjs-developer-dubai", label: "Next.js Developer" },
-                { href: "/services/wordpress-developer-dubai", label: "WordPress Developer" },
-                { href: "/services/app-developer-dubai", label: "App Developer Dubai" },
-                { href: "/services/flutter-developer-dubai", label: "Flutter Developer" },
-                { href: "/services/seo-freelancer-dubai", label: "SEO Consultant Dubai" },
-                { href: "/services/ai-developer-dubai", label: "AI Developer Dubai" },
-              ].map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className="chip hover:border-cyan-400/50 hover:text-(--foreground) transition-colors"
-                >
-                  {item.label} →
-                </Link>
-              ))}
-            </div>
-          </div>
-          <Link
-            href="/services"
-            className="shrink-0 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-4 py-2 font-mono text-xs font-semibold text-(--accent) hover:bg-cyan-400/20 transition-colors text-center"
-          >
-            All Services →
-          </Link>
-        </div>
-      </Reveal>
     </section>
   );
 }
@@ -804,6 +643,16 @@ function ProjectCard({
   );
 }
 
+const docuAgent: Project = {
+  title: "DocuAgent AI",
+  category: "Web",
+  tag: "AI Engineering",
+  description: "A document assistant that answers follow-up questions and cites the files it used. The Ask Stibin AI button on this site connects to its FastAPI backend on Render.",
+  tech: ["Python", "FastAPI", "LangChain", "ChromaDB", "RAG", "MCP"],
+  link: "https://github.com/stibinottathai/docuagent-ai",
+  featured: true,
+};
+
 function ProjectsSection({
   content,
   t,
@@ -814,10 +663,8 @@ function ProjectsSection({
   const [filter, setFilter] = useState<"All" | "Mobile" | "Web">("All");
 
   const projects = useMemo(() => {
-    const list =
-      filter === "All"
-        ? content.projects
-        : content.projects.filter((p) => p.category === filter);
+    const all = content.projects.some(p => /docuagent/i.test(p.title)) ? content.projects : [docuAgent, ...content.projects];
+    const list = filter === "All" ? all : all.filter((p) => p.category === filter);
     return [...list].sort((a, b) => Number(b.featured) - Number(a.featured));
   }, [content.projects, filter]);
 
@@ -861,40 +708,6 @@ function ProjectsSection({
         ))}
       </div>
 
-      <Reveal className="mt-6">
-        <div className="card flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 sm:p-6 border-cyan-500/20 bg-(--surface-2)/40">
-          <div>
-            <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-(--accent)">
-              Looking for a specific freelance specialist in Dubai?
-            </p>
-            <div className="mt-2 flex flex-wrap gap-2">
-              {[
-                { href: "/services/web-developer-dubai", label: "Web Developer Dubai" },
-                { href: "/services/nextjs-developer-dubai", label: "Next.js Developer" },
-                { href: "/services/wordpress-developer-dubai", label: "WordPress Developer" },
-                { href: "/services/app-developer-dubai", label: "App Developer Dubai" },
-                { href: "/services/flutter-developer-dubai", label: "Flutter Developer" },
-                { href: "/services/seo-freelancer-dubai", label: "SEO Consultant Dubai" },
-                { href: "/services/ai-developer-dubai", label: "AI Developer Dubai" },
-              ].map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className="chip hover:border-cyan-400/50 hover:text-(--foreground) transition-colors"
-                >
-                  {item.label} →
-                </Link>
-              ))}
-            </div>
-          </div>
-          <Link
-            href="/services"
-            className="shrink-0 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-4 py-2 font-mono text-xs font-semibold text-(--accent) hover:bg-cyan-400/20 transition-colors text-center"
-          >
-            All Services →
-          </Link>
-        </div>
-      </Reveal>
     </section>
   );
 }
@@ -1141,40 +954,6 @@ function EducationSection({
         ))}
       </div>
 
-      <Reveal className="mt-6">
-        <div className="card flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 sm:p-6 border-cyan-500/20 bg-(--surface-2)/40">
-          <div>
-            <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-(--accent)">
-              Looking for a specific freelance specialist in Dubai?
-            </p>
-            <div className="mt-2 flex flex-wrap gap-2">
-              {[
-                { href: "/services/web-developer-dubai", label: "Web Developer Dubai" },
-                { href: "/services/nextjs-developer-dubai", label: "Next.js Developer" },
-                { href: "/services/wordpress-developer-dubai", label: "WordPress Developer" },
-                { href: "/services/app-developer-dubai", label: "App Developer Dubai" },
-                { href: "/services/flutter-developer-dubai", label: "Flutter Developer" },
-                { href: "/services/seo-freelancer-dubai", label: "SEO Consultant Dubai" },
-                { href: "/services/ai-developer-dubai", label: "AI Developer Dubai" },
-              ].map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className="chip hover:border-cyan-400/50 hover:text-(--foreground) transition-colors"
-                >
-                  {item.label} →
-                </Link>
-              ))}
-            </div>
-          </div>
-          <Link
-            href="/services"
-            className="shrink-0 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-4 py-2 font-mono text-xs font-semibold text-(--accent) hover:bg-cyan-400/20 transition-colors text-center"
-          >
-            All Services →
-          </Link>
-        </div>
-      </Reveal>
     </section>
   );
 }
@@ -1553,7 +1332,7 @@ function GEOEntitySummarySection() {
             <div className="flex items-center gap-2">
               <span className="size-2 rounded-full bg-emerald-400" />
               <h2 className="font-mono text-xs font-bold uppercase tracking-wider text-(--foreground)">
-                Professional Entity &amp; Verified Summary
+                Professional overview
               </h2>
             </div>
             <span className="font-mono text-[10px] text-(--accent) rounded-full bg-cyan-500/10 px-2.5 py-0.5 border border-cyan-500/20">
@@ -1568,7 +1347,7 @@ function GEOEntitySummarySection() {
               </p>
               <p className="mt-1 font-semibold text-(--foreground)">Stibin Augustine</p>
               <p className="text-(--muted) mt-0.5">
-                Full-Stack Developer &amp; Digital Marketing Specialist
+                AI Engineer &amp; AI Forward Deployed Engineer
               </p>
             </div>
 
@@ -1586,7 +1365,7 @@ function GEOEntitySummarySection() {
               <p className="font-mono text-[11px] font-semibold text-(--accent) uppercase">
                 Engineering Stack
               </p>
-              <p className="mt-1 font-semibold text-(--foreground)">Next.js, React, Flutter, TypeScript</p>
+              <p className="mt-1 font-semibold text-(--foreground)">Python, LangChain, FastAPI, Next.js, Flutter</p>
               <p className="text-(--muted) mt-0.5">
                 Node.js, Dart, Firebase, Supabase, AI APIs &amp; Automations
               </p>

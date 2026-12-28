@@ -5,17 +5,17 @@ import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Freelance Developer & Digital Marketer Dubai | Stibin",
+    absolute: "Stibin Augustine | AI Engineer in Dubai",
   },
   description:
-    "Hire Stibin Augustine, a Dubai freelance Next.js web, WordPress & Flutter app developer and SEO, AEO, GEO, Google Ads & Meta Ads specialist.",
+    "Stibin Augustine is an AI Engineer and AI Forward Deployed Engineer in Dubai building document assistants, web platforms and Flutter apps.",
   alternates: {
     canonical: SITE_URL,
   },
   openGraph: {
-    title: "Freelance Developer & Digital Marketer in Dubai | Stibin Augustine",
+    title: "Stibin Augustine | AI Engineer in Dubai",
     description:
-      "4+ years shipping Next.js web apps, Flutter iOS/Android mobile apps, AI integrations, #1 Google SEO rankings, and high-ROI Google & Meta Ads in Dubai, UAE.",
+      "Stibin Augustine is an AI Engineer and AI Forward Deployed Engineer in Dubai building document assistants, web platforms and Flutter apps.",
     url: SITE_URL,
     siteName: SITE_NAME,
     locale: "en_AE",
@@ -23,9 +23,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Freelance Developer & Digital Marketer in Dubai | Stibin Augustine",
+    title: "Stibin Augustine | AI Engineer in Dubai",
     description:
-      "Freelance Next.js, WordPress & Flutter Developer and SEO / Digital Marketing Specialist in Dubai, UAE.",
+      "Stibin Augustine is an AI Engineer and AI Forward Deployed Engineer in Dubai building document assistants, web platforms and Flutter apps.",
   },
 };
 
@@ -36,7 +36,7 @@ const homeJsonLd = {
       "@type": "ProfilePage",
       "@id": `${SITE_URL}/#profilepage`,
       url: SITE_URL,
-      name: "Stibin Augustine | Freelance Developer & Digital Marketer in Dubai",
+      name: "Stibin Augustine | AI Engineer & AI Forward Deployed Engineer in Dubai",
       mainEntity: {
         "@id": `${SITE_URL}/#person`,
       },

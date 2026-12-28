@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 
 export const runtime = "edge";
 export const alt =
-  "Stibin Augustine — Full-Stack Developer & Digital Marketing Specialist in Dubai, UAE";
+  "Stibin Augustine — AI Engineer & AI Forward Deployed Engineer in Dubai, UAE";
 export const size = {
   width: 1200,
   height: 630,
@@ -102,7 +102,7 @@ export default async function Image() {
               color: "transparent",
             }}
           >
-            Full-Stack Developer &amp; Digital Marketing Specialist
+            AI Engineer &amp; AI Forward Deployed Engineer
           </div>
           <p
             style={{
@@ -113,7 +113,7 @@ export default async function Image() {
               margin: 0,
             }}
           >
-            Next.js · React · Flutter · AI Integrations · Technical SEO · AEO &amp; GEO · Google &amp; Meta Ads
+            RAG · LangChain · FastAPI · Next.js · Flutter · SEO &amp; Digital Marketing
           </p>
         </div>
 

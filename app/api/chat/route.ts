@@ -1,4 +1,4 @@
-import { starterQuestions } from "@/lib/chat";
+import { starterQuestions, chatEvents, streamType } from "@/lib/chat";
 
 const api = "https://docuagent-api-1m4m.onrender.com/api";
 const starters = new Map<
@@ -72,12 +72,41 @@ export async function POST(request: Request) {
     const response = await fetch(api + "/chat", {
       method: "POST",
       headers: { "Content-Type": "application/json", "X-API-Key": key },
-      body: JSON.stringify({ messages }),
+      body: JSON.stringify({ messages, cv_stream: true }),
       cache: "no-store",
       redirect: "error",
-      signal: AbortSignal.timeout(90000),
+      signal: AbortSignal.any([request.signal, AbortSignal.timeout(120000)]),
     });
     if (!response.ok) return unavailable();
+    if (
+      response.body &&
+      response.headers.get("content-type")?.includes(streamType)
+    ) {
+      let answer = "";
+      const stream = chatEvents(response.body)
+        .pipeThrough(
+          new TransformStream({
+            transform(event, controller) {
+              if ("delta" in event) answer += event.delta;
+              else if (starter && answer.trim()) {
+                starters.set(starter, {
+                  reply: { answer, sources: event.sources },
+                  expires: Date.now() + 300000,
+                });
+              }
+              controller.enqueue(JSON.stringify(event) + "\n");
+            },
+          }),
+        )
+        .pipeThrough(new TextEncoderStream());
+      return new Response(stream, {
+        headers: {
+          "Content-Type": streamType,
+          "Cache-Control": "no-store, no-transform",
+          "X-Accel-Buffering": "no",
+        },
+      });
+    }
     const { answer, sources } = await response.json();
     if (typeof answer !== "string" || !answer.trim()) return unavailable();
     const reply = {

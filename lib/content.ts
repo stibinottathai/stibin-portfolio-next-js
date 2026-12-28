@@ -6,6 +6,7 @@ export interface Hero {
   name: string;
   /** Image URL or data URI shown in the hero; empty hides the photo. */
   photoUrl: string;
+  photoVersion?: number;
   headline: string;
   roles: string[];
   tagline: string;
@@ -141,17 +142,17 @@ export const CORE_SERVICES: ServiceItem[] = [
   },
   {
     id: "ai-solutions",
-    title: "AI Development & Automations",
-    category: "AI Integrations & Agents",
+    title: "AI Engineering & Deployment",
+    category: "AI agents & automation",
     description:
-      "Integrating cutting-edge generative AI, OpenAI/LLM APIs, AI agents, intelligent chatbots, and automated workflows into web and mobile ecosystems to automate repetitive business tasks and supercharge user engagement.",
+      "I work with teams to identify where an AI assistant can help, connect it to their documents and tools, and deploy it inside the software they already use.",
     deliverables: [
-      "OpenAI & LLM API Integrations",
+      "Document retrieval and source citations",
       "Custom AI Chatbots & Assistants",
       "Business Workflow Automation",
       "AI-Assisted Web & Mobile Features",
     ],
-    tech: ["OpenAI API", "LLMs", "AI Agents", "Python", "Prompt Engineering"],
+    tech: ["Python", "FastAPI", "LangChain", "ChromaDB", "MCP"],
     link: "/services/ai-developer-dubai",
     linkText: "Explore AI Development →",
   },
@@ -181,13 +182,13 @@ export const HOMEPAGE_FAQS: FAQItem[] = [
   {
     question: "Who is Stibin Augustine?",
     answer:
-      "Stibin Augustine is a Full-Stack Developer and Digital Marketing Specialist based in Bur Dubai, Dubai, UAE. With 4+ years of hands-on experience, he builds scalable mobile applications (Flutter), modern web platforms (Next.js/React), AI integrations, and drives revenue-focused digital marketing, SEO, AEO, and GEO search campaigns for clients in the UAE and internationally.",
+      "Stibin Augustine is an AI Engineer and AI Forward Deployed Engineer in Dubai building document assistants, web platforms and Flutter apps. His work also spans SEO and digital marketing.",
     category: "General",
   },
   {
     question: "What services does Stibin Augustine offer in Dubai, UAE?",
     answer:
-      "Stibin Augustine offers four core services: (1) Full-Stack Web Development (Next.js, React, Node.js, TypeScript), (2) Cross-Platform Mobile App Development (Flutter for iOS & Android), (3) AI Integrations & Workflow Automation (OpenAI API, LLMs, AI agents), and (4) Digital Marketing & Search Optimization (Technical SEO, #1 Google rankings, AEO, GEO, Google Ads, and Meta Ads).",
+      "Stibin Augustine offers four core services: (1) Full-Stack Web Development (Next.js, React, Node.js, TypeScript), (2) Cross-Platform Mobile App Development (Flutter for iOS & Android), (3) AI engineering and forward deployment (RAG, AI agents, workflow automation), and (4) Digital Marketing & Search Optimization (Technical SEO, #1 Google rankings, AEO, GEO, Google Ads, and Meta Ads).",
     category: "General",
   },
   {
@@ -229,16 +230,19 @@ export const HOMEPAGE_FAQS: FAQItem[] = [
 export const DEFAULT_CONTENT: PortfolioContent = {
   hero: {
     name: "Stibin Augustine",
-    photoUrl: "/avatar.svg",
-    headline: "Full-Stack Developer & Digital Marketing Specialist",
+    photoUrl: "/stibin.jpg",
+    photoVersion: 2,
+    headline: "AI Engineer & AI Forward Deployed Engineer",
     roles: [
+      "AI Engineer",
+      "AI Forward Deployed Engineer",
       "Full-Stack Developer (Next.js & React)",
       "Digital Marketer & SEO Specialist",
       "Mobile App Engineer (Flutter)",
       "AI Integrations & Automations Developer",
     ],
     tagline:
-      "I engineer production-grade web & mobile applications and deliver high-impact digital marketing, SEO, AEO, and GEO visibility for businesses in Dubai, UAE, and worldwide.",
+      "I work alongside teams to turn everyday workflows into AI tools. I also build full-stack web platforms and Flutter apps, and help businesses grow through SEO and digital marketing.",
     location: "Bur Dubai, Dubai, UAE",
     email: "stibinaugustine3047@gmail.com",
     phone: "+971 56 556 4136",
@@ -247,7 +251,7 @@ export const DEFAULT_CONTENT: PortfolioContent = {
   },
   about: {
     summary:
-      "Results-driven Full-Stack Developer and Digital Marketing Specialist based in Dubai, UAE, with 4+ years of hands-on experience delivering scalable web applications, cross-platform mobile apps, and high-ROI digital marketing campaigns. Proven track record building enterprise applications for the Qatar Olympic Committee, fintech cross-border remittance platforms in the UAE, and achieving #1 Google organic rankings for commercial search terms. Expert in Next.js, React, TypeScript, Flutter, Firebase, AI integrations (OpenAI/LLMs), technical SEO, Answer Engine Optimization (AEO), Generative Engine Optimization (GEO), and performance advertising across Google Ads and Meta Ads.",
+      "I’m a Dubai-based AI Engineer and AI Forward Deployed Engineer. I work directly with teams to understand a process, build a prototype around their data, and bring it into production. For DocuAgent, I connected document search to a conversational assistant that cites its sources.",
     stats: [
       { value: "4+", label: "Years Hands-On Experience" },
       { value: "15+", label: "Apps & Web Platforms Shipped" },
@@ -301,7 +305,9 @@ export const DEFAULT_CONTENT: PortfolioContent = {
       items: [
         "AI API Integrations (OpenAI / LLMs)",
         "AI Workflow Automation",
-        "AI-Assisted Coding",
+        "Python & FastAPI",
+        "LangChain & MCP",
+        "RAG & ChromaDB",
         "Firebase (Auth, Firestore, FCM)",
         "Supabase",
         "Git & GitHub",
@@ -566,7 +572,14 @@ export function mergeWithDefaults(
 ): PortfolioContent {
   if (!data) return DEFAULT_CONTENT;
   return {
-    hero: { ...DEFAULT_CONTENT.hero, ...data.hero },
+    hero: {
+      ...DEFAULT_CONTENT.hero,
+      ...data.hero,
+      // Retire the previous Firestore portrait while keeping future admin uploads.
+      photoUrl: data.hero && data.hero.photoVersion === DEFAULT_CONTENT.hero.photoVersion
+        ? data.hero.photoUrl
+        : DEFAULT_CONTENT.hero.photoUrl,
+    },
     about: { ...DEFAULT_CONTENT.about, ...data.about },
     skills: data.skills ?? DEFAULT_CONTENT.skills,
     experience: data.experience ?? DEFAULT_CONTENT.experience,

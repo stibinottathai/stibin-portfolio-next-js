@@ -1,3 +1,4 @@
+import WhatsAppButton from "@/components/whatsapp-button";
 import Link from "next/link";
 import SiteFooter from "@/components/site-footer";
 import { SERVICE_PAGES, type ServicePageData } from "@/lib/service-pages";
@@ -17,12 +18,12 @@ export default function ServiceLandingPage({ service }: ServiceLandingPageProps)
       <header className="sticky top-0 z-50 border-b border-(--border) bg-(--background)/90 backdrop-blur-xl">
         <nav
           aria-label="Primary navigation"
-          className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5"
+          className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-3 sm:px-5"
         >
           <Link href="/" className="font-bold tracking-tight text-(--foreground)">
             Stibin <span className="text-(--accent)">Augustine</span>
           </Link>
-          <div className="hidden items-center gap-5 text-sm text-(--muted) sm:flex">
+          <div className="hidden items-center gap-5 text-sm text-(--muted) md:flex">
             <Link href="/services" className="transition-colors hover:text-(--foreground)">
               Services
             </Link>
@@ -36,12 +37,13 @@ export default function ServiceLandingPage({ service }: ServiceLandingPageProps)
               Digital Marketing
             </Link>
           </div>
-          <Link
-            href="/#contact"
-            className="rounded-full bg-(--foreground) px-4 py-2 text-xs font-semibold text-(--background) transition-opacity hover:opacity-90"
-          >
-            Discuss a project
-          </Link>
+          <div className="flex shrink-0 items-center gap-2">
+            <WhatsAppButton />
+            <Link href="/#contact" className="rounded-full bg-(--foreground) px-4 py-2 text-xs font-semibold text-(--background)">
+              <span className="sm:hidden">Contact</span>
+              <span className="hidden sm:inline">Discuss a project</span>
+            </Link>
+          </div>
         </nav>
       </header>
 

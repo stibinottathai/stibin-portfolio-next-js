@@ -138,7 +138,7 @@ export default function MarketingCTA() {
                   <div className="size-10 shrink-0 rounded-full bg-gradient-to-br from-cyan-400 via-indigo-400 to-fuchsia-400 p-[2px]">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
-                      src="/avatar.svg"
+                      src="/stibin.jpg"
                       alt="Stibin Augustine — Digital Marketer & Developer in Dubai, UAE"
                       width={40}
                       height={40}

@@ -61,7 +61,7 @@ export default function MarketingHero() {
               <div className="relative size-12 sm:size-14 shrink-0 rounded-full bg-gradient-to-br from-cyan-400 via-indigo-500 to-fuchsia-500 p-[2.5px] transition-transform group-hover:scale-105">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={photo || HERO_DATA.author.photoUrl || "/avatar.svg"}
+                  src={photo || HERO_DATA.author.photoUrl || "/stibin.jpg"}
                   alt={`${HERO_DATA.author.name} — Full-Stack Developer & Digital Marketing Specialist in Dubai`}
                   width={56}
                   height={56}
@@ -234,7 +234,7 @@ export default function MarketingHero() {
             <div className="mx-auto mt-2 relative size-44 xs:size-52 sm:size-60 rounded-2xl sm:rounded-3xl bg-gradient-to-br from-cyan-400 via-indigo-500 to-fuchsia-500 p-[3px]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={photo || HERO_DATA.author.photoUrl || "/avatar.svg"}
+                src={photo || HERO_DATA.author.photoUrl || "/stibin.jpg"}
                 alt={`${HERO_DATA.author.name} — Full-Stack Developer & Digital Marketing Specialist in Dubai`}
                 width={240}
                 height={240}

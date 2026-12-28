@@ -110,7 +110,7 @@ function PhotoField({
           <div className="flex gap-4 text-xs">
             <button
               type="button"
-              onClick={() => onChange("/avatar.svg")}
+              onClick={() => onChange("/stibin.jpg")}
               className="text-(--muted) hover:text-(--foreground)"
             >
               Use dummy avatar

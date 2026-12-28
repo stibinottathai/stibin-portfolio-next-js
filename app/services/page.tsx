@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import WhatsAppButton from "@/components/whatsapp-button";
 import Link from "next/link";
 import SiteFooter from "@/components/site-footer";
 import { SERVICE_PAGES, SITE_URL } from "@/lib/service-pages";
@@ -82,18 +83,21 @@ export default function ServicesPage() {
       <header className="sticky top-0 z-50 border-b border-(--border) bg-(--background)/90 backdrop-blur-xl">
         <nav
           aria-label="Primary navigation"
-          className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5"
+          className="mx-auto flex min-h-16 max-w-6xl flex-wrap items-center justify-between px-3 max-sm:py-3 sm:px-5"
         >
           <Link href="/" className="font-bold tracking-tight text-(--foreground)">
             Stibin <span className="text-(--accent)">Augustine</span>
           </Link>
-          <div className="flex items-center gap-4 text-sm">
+          <div className="order-last flex w-full justify-center gap-5 pt-2 text-sm sm:order-none sm:w-auto sm:pt-0">
             <Link href="/#projects" className="text-(--muted) hover:text-(--foreground)">
               Portfolio
             </Link>
             <Link href="/digital-marketing" className="text-(--muted) hover:text-(--foreground)">
               Digital Marketing
             </Link>
+          </div>
+          <div className="flex items-center gap-2 text-sm sm:gap-4">
+            <WhatsAppButton />
             <Link
               href="/#contact"
               className="rounded-full bg-(--foreground) px-4 py-2 text-xs font-semibold text-(--background)"

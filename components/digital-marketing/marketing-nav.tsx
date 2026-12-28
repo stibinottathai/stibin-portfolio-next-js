@@ -1,6 +1,7 @@
 "use client";
  
 import { useEffect, useState } from "react";
+import WhatsAppButton from "@/components/whatsapp-button";
 import Link from "next/link";
 import { loadCachedContent } from "@/lib/content";
 
@@ -93,7 +94,7 @@ function ThemeToggle() {
 
 export default function MarketingNav() {
   const [open, setOpen] = useState(false);
-  const [photo, setPhoto] = useState<string>("/avatar.svg");
+  const [photo, setPhoto] = useState<string>("/stibin.jpg");
 
   useEffect(() => {
     const cached = loadCachedContent();
@@ -111,14 +112,14 @@ export default function MarketingNav() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-(--border) bg-(--background)/80 backdrop-blur-xl">
-      <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
+      <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-3 sm:px-5">
         {/* Brand / Profile (Scrolls to top of Digital Marketing) */}
         <div className="flex items-center gap-3">
           <a href="#top" className="flex items-center gap-2.5 sm:gap-3 group">
             <span className="relative flex size-9 sm:size-10 shrink-0 rounded-full bg-gradient-to-br from-cyan-400 via-indigo-400 to-fuchsia-400 p-[2px] transition-transform group-hover:scale-105">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={photo || "/avatar.svg"}
+                src={photo || "/stibin.jpg"}
                 alt="Stibin Augustine — Digital Marketer & Full-Stack Developer in Dubai"
                 width={40}
                 height={40}
@@ -144,7 +145,7 @@ export default function MarketingNav() {
         </div>
 
         {/* Center Streamlined Desktop Nav Links */}
-        <div className="hidden md:flex items-center gap-1 rounded-full border border-(--border) bg-(--surface-2)/60 p-1 backdrop-blur dark:border-cyan-500/30 dark:bg-slate-900/85 dark:backdrop-blur-xl">
+        <div className="hidden min-[1100px]:flex items-center gap-1 rounded-full border border-(--border) bg-(--surface-2)/60 p-1 backdrop-blur dark:border-cyan-500/30 dark:bg-slate-900/85 dark:backdrop-blur-xl">
           {navLinks.map((link) => (
             <a
               key={link.href}
@@ -157,7 +158,7 @@ export default function MarketingNav() {
         </div>
 
         {/* Right Desktop Actions */}
-        <div className="hidden items-center gap-3 md:flex">
+        <div className="hidden items-center gap-3 min-[1100px]:flex">
           <Link
             href="/"
             className="inline-flex items-center gap-1.5 rounded-full border border-(--border) bg-(--chip-bg) px-3.5 py-1.5 font-mono text-[11px] font-medium text-(--muted) transition-all hover:border-cyan-400 hover:text-(--foreground) dark:border-cyan-500/40 dark:bg-cyan-950/40 dark:text-cyan-200 dark:hover:border-cyan-300"
@@ -166,6 +167,7 @@ export default function MarketingNav() {
             ← Developer
           </Link>
 
+          <WhatsAppButton />
           <ThemeToggle />
 
           <a
@@ -177,7 +179,8 @@ export default function MarketingNav() {
         </div>
 
         {/* Mobile Actions */}
-        <div className="flex items-center gap-2 md:hidden">
+        <div className="flex shrink-0 items-center gap-1 min-[360px]:gap-2 min-[1100px]:hidden">
+          <WhatsAppButton />
           <ThemeToggle />
           <button
             className="flex size-9 items-center justify-center rounded-lg border border-(--border) bg-(--card-bg) text-(--foreground) dark:border-cyan-500/40 dark:bg-slate-900/80 dark:text-cyan-200"
@@ -191,7 +194,7 @@ export default function MarketingNav() {
 
       {/* Mobile Drawer Menu */}
       {open && (
-        <div className="border-t border-(--border) bg-(--background)/95 px-5 py-4 backdrop-blur-xl md:hidden animate-in slide-in-from-top-2 duration-200 dark:bg-slate-950/95 dark:border-cyan-500/25">
+        <div className="border-t border-(--border) bg-(--background)/95 px-5 py-4 backdrop-blur-xl min-[1100px]:hidden animate-in slide-in-from-top-2 duration-200 dark:bg-slate-950/95 dark:border-cyan-500/25">
           <div className="flex flex-col space-y-2.5">
             {navLinks.map((link) => (
               <a

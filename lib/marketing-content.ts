@@ -110,7 +110,7 @@ export const HERO_DATA: MarketingHeroData = {
   author: {
     name: "Stibin Augustine",
     role: "Digital Marketer & Full-Stack Engineer",
-    photoUrl: "/avatar.svg",
+    photoUrl: "/stibin.jpg",
     status: "Available for Consultations & Growth",
   },
   heading: "Digital Marketing That Gets Found, Understood & Chosen.",

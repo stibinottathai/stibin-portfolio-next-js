@@ -1060,16 +1060,16 @@ export const SERVICE_PAGES: ServicePageData[] = [
   {
     slug: "ai-developer-dubai",
     lastModified: "2026-12-05",
-    eyebrow: "AI integrations & workflow automation · Dubai, UAE",
-    title: "Freelance AI Developer in Dubai",
-    shortTitle: "AI Development",
-    metaTitle: "Freelance AI Developer in Dubai | LLM Apps & Automation",
+    eyebrow: "AI engineering · Dubai, UAE",
+    title: "AI Engineer & AI Forward Deployed Engineer in Dubai",
+    shortTitle: "AI Engineering",
+    metaTitle: "AI Engineer in Dubai | Forward Deployed AI & Automation",
     metaDescription:
       "Hire a freelance AI developer in Dubai to build OpenAI/LLM integrations, custom AI assistants, Next.js & Flutter AI apps, and workflow automations.",
     description:
-      "Practical AI engineering for businesses and startups—integrating LLMs, intelligent assistants, and automated workflows directly into reliable web and mobile products.",
+      "I work with your team to build AI assistants around your documents, connect them to existing tools, and deploy them in the apps you use every day.",
     summary:
-      "I help Dubai and international businesses turn AI capabilities into real, maintainable software features rather than fragile demos. With a full-stack Next.js and Flutter engineering background plus Intel AI certifications, I integrate OpenAI and modern LLM APIs, build custom AI chat and document assistants, and automate repetitive operations with clear guardrails, latency control, and predictable API costs.",
+      "As an AI Forward Deployed Engineer, I start with the people doing the work. Together we choose a task, test a prototype against real questions, and refine it before rollout. DocuAgent is one example. It uses FastAPI, LangChain and ChromaDB to answer questions about documents and show the files behind each response.",
     keywords: [
       "freelance AI developer Dubai",
       "AI developer Dubai",
