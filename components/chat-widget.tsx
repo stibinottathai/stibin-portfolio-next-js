@@ -15,6 +15,7 @@ const questionIcons = [
   spark,
   "M9 7V4h6v3M3 7h18v13H3ZM3 12q9 4 18 0M12 13v3",
   "m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16",
+  "M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM3 6l9 7 9-7",
 ];
 
 function Icon({ path }: { path: string }) {

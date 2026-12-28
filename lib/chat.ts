@@ -3,6 +3,7 @@ export const starterQuestions = [
   "What AI projects has Stibin built?",
   "Where has Stibin worked?",
   "Which technologies does Stibin use?",
+  "How can I contact Stibin?",
 ];
 
 export const streamType = "application/x-ndjson";
