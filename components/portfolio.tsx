@@ -15,6 +15,8 @@ import {
 } from "@/lib/content";
 import { STRINGS, type UIStrings } from "@/lib/i18n";
 import Reveal from "./reveal";
+import styles from "./portfolio-sections.module.css";
+import { ProjectArt, ServiceArt } from "./portfolio-art";
 import SiteFooter from "./site-footer";
 
 function SunIcon({ className = "size-3.5" }: { className?: string }) {
@@ -253,17 +255,9 @@ function Nav({
 
 function SectionHeading({ kicker, title }: { kicker: string; title: string }) {
   return (
-    <Reveal direction="up" className="mb-6 sm:mb-8">
-      <div className="relative">
-        <p className="mb-1.5 font-mono text-xs font-semibold tracking-[0.25em] text-(--accent) uppercase flex items-center gap-2">
-          <span className="size-1.5 rounded-full bg-cyan-400 animate-pulse" />
-          {kicker}
-        </p>
-        <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-(--foreground)">
-          {title}
-        </h2>
-        <div className="mt-3 h-[2px] w-12 bg-gradient-to-r from-cyan-400 via-indigo-500 to-transparent rounded-full" />
-      </div>
+    <Reveal className={styles.heading}>
+      <p>{kicker}</p>
+      <h2>{title}</h2>
     </Reveal>
   );
 }
@@ -355,132 +349,49 @@ function AboutSection({
   const { about } = content;
   return (
     <section id="about" className="mx-auto max-w-6xl scroll-mt-24 px-5 py-10 sm:py-14">
-      <SectionHeading
-        kicker={t.sections.aboutKicker}
-        title={t.sections.aboutTitle}
-      />
-      <div className="grid gap-10 lg:grid-cols-5">
-        <Reveal direction="left" className="lg:col-span-3">
-          <p className="text-base leading-relaxed text-(--muted) sm:text-lg">
-            {!/forward deployed/i.test(about.summary) && "As an AI Forward Deployed Engineer, I work with teams to identify a workflow, test a prototype with their data, and deploy it in the tools they use. "}
-            {about.summary}
-          </p>
-        </Reveal>
-        <div className="grid grid-cols-2 gap-4 lg:col-span-2">
-          {about.stats.map((s, i) => (
-            <Reveal key={i} direction="scale" delay={i * 90}>
-              <div className="card card-hover flex flex-col items-center justify-center p-5 text-center h-full">
-                <p className="text-gradient text-3xl font-bold">{s.value}</p>
-                <p className="mt-1.5 text-xs leading-snug text-(--muted)">
-                  {s.label}
-                </p>
-              </div>
-            </Reveal>
-          ))}
+      <div className={styles.split}>
+        <SectionHeading kicker={t.sections.aboutKicker} title={t.sections.aboutTitle} />
+        <div className={styles.bio}>
+          {!/forward deployed/i.test(about.summary) && <p>As an AI Forward Deployed Engineer, I work with teams to identify a workflow, test a prototype with their data, and deploy it in the tools they use.</p>}
+          <p>{about.summary}</p>
         </div>
       </div>
+      <Reveal className={styles.stats}>
+        {about.stats.map(stat => (
+          <div key={stat.label}><strong>{stat.value}</strong><span>{stat.label}</span></div>
+        ))}
+      </Reveal>
     </section>
   );
 }
 
+const services = [...CORE_SERVICES].sort((a,b) => Number(b.id === "ai-solutions") - Number(a.id === "ai-solutions"));
+
 function ServicesSection({ t }: { t: UIStrings }) {
   return (
     <section id="services" className="mx-auto max-w-6xl scroll-mt-24 px-5 py-10 sm:py-14">
-      <SectionHeading
-        kicker={t.sections.servicesKicker}
-        title={t.sections.servicesTitle}
-      />
-      <div className="grid gap-6 sm:grid-cols-2">
-        {[...CORE_SERVICES].sort((a, b) => Number(b.id === "ai-solutions") - Number(a.id === "ai-solutions")).map((srv, i) => (
-          <Reveal key={srv.id} delay={i * 90}>
-            <div className="card card-hover flex h-full flex-col p-6 sm:p-7 justify-between">
-              <div>
-                <div className="mb-3 flex items-center justify-between gap-3">
-                  <span className="font-mono text-[11px] font-semibold text-(--accent) uppercase tracking-wider">
-                    {srv.category}
-                  </span>
-                  <span className="rounded-full bg-(--chip-bg) px-2.5 py-0.5 font-mono text-[10px] text-(--muted) border border-(--border)">
-                    0{i + 1}
-                  </span>
-                </div>
-                <h3 className="text-xl font-bold tracking-tight text-(--foreground)">
-                  {srv.title}
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-(--muted)">
-                  {srv.description}
-                </p>
-
-                <div className="mt-5 space-y-2">
-                  <p className="font-mono text-[11px] font-medium uppercase tracking-wider text-(--foreground)/80">
-                    Key Deliverables:
-                  </p>
-                  <ul className="space-y-1.5 text-xs text-(--muted)">
-                    {srv.deliverables.map((item, idx) => (
-                      <li key={idx} className="flex items-start gap-2">
-                        <span className="text-cyan-400 mt-0.5">✔</span>
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-
-              <div className="mt-6 pt-5 border-t border-(--border)/60 flex flex-wrap items-center justify-between gap-3">
-                <div className="flex flex-wrap gap-1.5">
-                  {srv.tech.map((t) => (
-                    <span key={t} className="chip !px-2.5 !py-1 !text-[0.68rem]">
-                      {t}
-                    </span>
-                  ))}
-                </div>
-                {srv.link && (
-                  <Link
-                    href={srv.link}
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-(--accent) hover:underline"
-                  >
-                    {srv.linkText || "Learn More →"}
-                  </Link>
-                )}
-              </div>
-            </div>
+      <SectionHeading kicker={t.sections.servicesKicker} title={t.sections.servicesTitle} />
+      <div className={styles.services}>
+        {services.map(srv => (
+          <Reveal key={srv.id} className={styles.service}>
+            <ServiceArt kind={srv.id} />
+            <h3><Link href={srv.link || "/services"}>{srv.title}</Link></h3>
+            <p>{srv.description}</p>
+            <details>
+              <summary>What’s included</summary>
+              <ul>{srv.deliverables.map(item => <li key={item}>{item}</li>)}</ul>
+              <p>{srv.tech.join(" · ")}</p>
+            </details>
+            {srv.link && <Link className={styles.action} href={srv.link}>{srv.linkText}</Link>}
           </Reveal>
         ))}
       </div>
-
-      <Reveal className="mt-6">
-        <div className="card flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 sm:p-6 border-cyan-500/20 bg-(--surface-2)/40">
-          <div>
-            <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-(--accent)">
-              Looking for a specific freelance specialist in Dubai?
-            </p>
-            <div className="mt-2 flex flex-wrap gap-2">
-              {[
-                { href: "/services/web-developer-dubai", label: "Web Developer Dubai" },
-                { href: "/services/nextjs-developer-dubai", label: "Next.js Developer" },
-                { href: "/services/wordpress-developer-dubai", label: "WordPress Developer" },
-                { href: "/services/app-developer-dubai", label: "App Developer Dubai" },
-                { href: "/services/flutter-developer-dubai", label: "Flutter Developer" },
-                { href: "/services/seo-freelancer-dubai", label: "SEO Consultant Dubai" },
-                { href: "/services/ai-developer-dubai", label: "AI Engineer Dubai" },
-              ].map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className="chip hover:border-cyan-400/50 hover:text-(--foreground) transition-colors"
-                >
-                  {item.label} →
-                </Link>
-              ))}
-            </div>
-          </div>
-          <Link
-            href="/services"
-            className="shrink-0 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-4 py-2 font-mono text-xs font-semibold text-(--accent) hover:bg-cyan-400/20 transition-colors text-center"
-          >
-            All Services →
-          </Link>
-        </div>
-      </Reveal>
+      <div className={styles.directory}>
+        {["web-developer","nextjs-developer","wordpress-developer","app-developer","flutter-developer","seo-freelancer","ai-developer"].map((slug,i) => (
+          <Link href={`/services/${slug}-dubai`} key={slug}>{["Web","Next.js","WordPress","Apps","Flutter","SEO","AI"][i]}</Link>
+        ))}
+        <Link href="/services">All services →</Link>
+      </div>
     </section>
   );
 }
@@ -492,32 +403,23 @@ function SkillsSection({
   content: PortfolioContent;
   t: UIStrings;
 }) {
+  const groups = content.skills.some(group => /\bAI\b/i.test(group.category))
+    ? content.skills
+    : [{ category: "AI engineering", items: ["Python", "FastAPI", "LangChain", "ChromaDB", "RAG", "MCP"] }, ...content.skills];
   return (
     <section id="skills" className="mx-auto max-w-6xl scroll-mt-24 px-5 py-10 sm:py-14">
       <SectionHeading
         kicker={t.sections.skillsKicker}
         title={t.sections.skillsTitle}
       />
-      <div className="grid gap-5 sm:grid-cols-2">
-        {content.skills.map((group, i) => (
-          <Reveal key={group.category} delay={i * 80}>
-            <div className="card card-hover h-full p-6">
-              <h3 className="mb-4 flex items-center gap-2.5 text-lg font-semibold">
-                <span aria-hidden className="font-mono text-xs text-accent">0{i + 1} /</span>
-                {group.category}
-              </h3>
-              <div className="flex flex-wrap gap-2">
-                {group.items.map((item) => (
-                  <span key={item} className="chip">
-                    {item}
-                  </span>
-                ))}
-              </div>
-            </div>
+      <div className={styles.skills}>
+        {groups.map(group => (
+          <Reveal key={group.category}>
+            <h3>{group.category}</h3>
+            <div>{group.items.map(item => <span key={item}>{item}</span>)}</div>
           </Reveal>
         ))}
       </div>
-
     </section>
   );
 }
@@ -538,45 +440,17 @@ function ExperienceSection({
         kicker={t.sections.experienceKicker}
         title={t.sections.experienceTitle}
       />
-      <div className="relative ms-2 space-y-10 border-s border-(--border) ps-8 sm:ms-4 sm:ps-12">
+      <div className={styles.timeline}>
         {content.experience.map((job, i) => (
-          <Reveal key={i} direction="left" delay={i * 90}>
-            <div className="relative">
-              <span className="absolute top-1.5 -start-[41px] flex size-4 items-center justify-center sm:-start-[57px]">
-                <span className="size-3 rounded-full bg-gradient-to-br from-cyan-400 to-indigo-400 ring-4 ring-cyan-400/15" />
-              </span>
-              <div className="card card-hover p-6 sm:p-7">
-                <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
-                  <div>
-                    <h3 className="text-lg font-semibold">{job.role}</h3>
-                    <p className="mt-0.5 text-sm font-medium text-(--accent)">
-                      {job.company}
-                    </p>
-                  </div>
-                  <div className="text-end text-xs text-(--muted)">
-                    <p className="font-mono">{job.period}</p>
-                    <p className="mt-0.5">{job.location}</p>
-                  </div>
-                </div>
-                <ul className="space-y-2.5">
-                  {job.points.map((point, j) => (
-                    <li
-                      key={j}
-                      className="flex gap-3 text-sm leading-relaxed text-(--muted)"
-                    >
-                      <span className="mt-1 text-(--accent)" aria-hidden>
-                        ▹
-                      </span>
-                      {point}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </Reveal>
+          <details key={job.company + job.period} open={i === 0}>
+            <summary>
+              <span>{job.period}<small>{job.location}</small></span>
+              <span>{job.role}<small>{job.company}</small></span>
+            </summary>
+            <ul>{job.points.map(point => <li key={point}>{point}</li>)}</ul>
+          </details>
         ))}
       </div>
-
     </section>
   );
 }
@@ -591,7 +465,8 @@ function ProjectCard({
   t: UIStrings;
 }) {
   const inner = (
-    <div className="card card-hover flex h-full flex-col p-6">
+    <div className={styles.project}>
+      <ProjectArt title={project.title} mobile={project.category === "Mobile"} />
       <div className="mb-3 flex items-start justify-between gap-3">
         <span
           className={`rounded-md px-2.5 py-1 text-[0.68rem] font-semibold tracking-wide uppercase ${
@@ -660,6 +535,7 @@ function ProjectsSection({
   content: PortfolioContent;
   t: UIStrings;
 }) {
+  const [expanded, setExpanded] = useState(false);
   const [filter, setFilter] = useState<"All" | "Mobile" | "Web">("All");
 
   const projects = useMemo(() => {
@@ -689,7 +565,8 @@ function ProjectsSection({
           {(["All", "Mobile", "Web"] as const).map((f) => (
             <button
               key={f}
-              onClick={() => setFilter(f)}
+              aria-pressed={filter === f}
+              onClick={() => {setFilter(f);setExpanded(false);}}
               className={`rounded-full px-5 py-2 text-sm font-medium transition-colors ${
                 filter === f
                   ? "bg-(--foreground) text-(--background)"
@@ -703,11 +580,17 @@ function ProjectsSection({
       </Reveal>
 
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {projects.map((p, i) => (
+        {(expanded ? projects : projects.slice(0,6)).map((p, i) => (
           <ProjectCard key={p.title} project={p} delay={(i % 3) * 80} t={t} />
         ))}
       </div>
 
+      {projects.length > 6 && <button className={styles.more} aria-expanded={expanded} onClick={() => {
+        if (expanded) document.getElementById("projects")?.scrollIntoView();
+        setExpanded(!expanded);
+      }}>
+        {expanded ? "Show fewer projects ↑" : `View all ${projects.length} projects ↓`}
+      </button>}
     </section>
   );
 }
@@ -1076,9 +959,8 @@ function ContactSection({
     <section id="contact" className="relative scroll-mt-24 overflow-hidden">
       <div className="mx-auto max-w-6xl px-5 py-10 sm:py-14">
         <Reveal direction="scale">
-          <div className="card relative overflow-hidden p-8 sm:p-12">
-            <div className="absolute inset-0 -z-10 bg-gradient-to-br from-cyan-500/10 via-transparent to-fuchsia-500/10" />
-            <div className="grid gap-12 lg:grid-cols-2">
+          <div className={styles.contact}>
+            <div className="grid gap-10 lg:grid-cols-2">
               <div>
                 <p className="mb-2 font-mono text-xs font-semibold tracking-[0.25em] text-(--accent) uppercase">
                   {t.sections.contactKicker}
@@ -1133,192 +1015,30 @@ function ContactSection({
 }
 
 function AEOFAQSection({ t }: { t: UIStrings }) {
-  const [isSectionOpen, setIsSectionOpen] = useState<boolean>(true);
-  const [openIndices, setOpenIndices] = useState<number[]>([0, 1, 2]);
-
-  const toggleQuestion = (i: number) => {
-    setOpenIndices((prev) =>
-      prev.includes(i) ? prev.filter((idx) => idx !== i) : [...prev, i],
-    );
-  };
-
-  const toggleAllQuestions = () => {
-    if (openIndices.length === HOMEPAGE_FAQS.length) {
-      setOpenIndices([]);
-    } else {
-      setOpenIndices(HOMEPAGE_FAQS.map((_, idx) => idx));
-    }
-  };
-
+  const [opened, setOpened] = useState<number[]>([0]);
+  const allOpen = opened.length === HOMEPAGE_FAQS.length;
   return (
     <section id="faq" className="mx-auto max-w-6xl scroll-mt-24 px-5 py-10 sm:py-14">
-
-      {/* Expandable Section Header Card */}
-      <Reveal>
-        <div
-          onClick={() => setIsSectionOpen((prev) => !prev)}
-          className="card card-hover group relative overflow-hidden p-6 sm:p-8 cursor-pointer border border-cyan-500/30 bg-(--surface-2)/60 backdrop-blur-md transition-all duration-300 hover:border-cyan-400"
-          role="button"
-          tabIndex={0}
-          aria-expanded={isSectionOpen}
-          aria-controls="faq-content-container"
-          onKeyDown={(e) => {
-            if (e.key === "Enter" || e.key === " ") {
-              e.preventDefault();
-              setIsSectionOpen((prev) => !prev);
-            }
-          }}
-        >
-          <div className="absolute inset-0 -z-10 bg-gradient-to-r from-cyan-500/10 via-transparent to-indigo-500/10 opacity-50 transition-opacity group-hover:opacity-100" />
-          
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-5">
-            <div className="space-y-2">
-              <div className="flex items-center gap-2">
-                <span className="font-mono text-xs font-semibold tracking-[0.25em] text-(--accent) uppercase">
-                  {t.sections.faqKicker}
-                </span>
-                <span className="inline-flex items-center gap-1 rounded-full bg-cyan-400/10 border border-cyan-400/30 px-2.5 py-0.5 font-mono text-[10px] text-cyan-300">
-                  <span className="size-1.5 rounded-full bg-cyan-400 animate-pulse" />
-                  {HOMEPAGE_FAQS.length} Q&amp;As
-                </span>
-              </div>
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-(--foreground)">
-                {t.sections.faqTitle}
-              </h2>
-              <p className="text-xs sm:text-sm text-(--muted) max-w-2xl">
-                Click to expand direct answers regarding services, technology stack, project workflows, Dubai local consulting, and remote availability.
-              </p>
-            </div>
-
-            <div className="shrink-0 flex items-center gap-3">
-              <span className="hidden sm:inline-block font-mono text-xs font-semibold text-cyan-300 group-hover:underline">
-                {isSectionOpen ? "Collapse Section" : "Expand Section"}
-              </span>
-              <div
-                className={`flex size-11 items-center justify-center rounded-full border border-cyan-400/40 bg-cyan-400/10 text-cyan-300 font-mono text-sm transition-all duration-300 group-hover:scale-105 group-hover:bg-cyan-400 group-hover:text-slate-950 ${
-                  isSectionOpen ? "rotate-180 bg-cyan-400 text-slate-950" : ""
-                }`}
-              >
-                ↓
-              </div>
-            </div>
-          </div>
+      <div className={styles.split}>
+        <div>
+          <SectionHeading kicker={t.sections.faqKicker} title={t.sections.faqTitle} />
+          <button className={styles.action} onClick={() => setOpened(allOpen ? [] : HOMEPAGE_FAQS.map((_,i)=>i))}>
+            {allOpen ? "Collapse all −" : "Expand all +"}
+          </button>
         </div>
-      </Reveal>
-
-      {/* Expandable Section Body */}
-      {isSectionOpen && (
-        <div id="faq-content-container" className="mt-8 animate-in fade-in slide-in-from-top-3 duration-300">
-          <div className="grid gap-8 lg:grid-cols-12 items-start">
-            {/* Left Context Card */}
-            <div className="lg:col-span-4 space-y-4">
-              <div className="card p-6 border-cyan-500/20 bg-gradient-to-br from-cyan-500/5 via-transparent to-indigo-500/5">
-                <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold text-(--accent) uppercase tracking-wider mb-2">
-                  <span className="size-2 rounded-full bg-cyan-400 animate-pulse" />
-                  Help &amp; Overview
-                </span>
-                <h3 className="text-lg font-bold text-(--foreground)">
-                  Clear answers for clients &amp; partners
-                </h3>
-                <p className="mt-2 text-xs sm:text-sm text-(--muted) leading-relaxed">
-                  Concise information to help you quickly understand my workflow, technical expertise, and how we can collaborate on your next project.
-                </p>
-
-                {/* Quick Expand Controls */}
-                <div className="mt-5 pt-4 border-t border-(--border)/80 flex flex-col gap-2.5">
-                  <button
-                    onClick={toggleAllQuestions}
-                    className="w-full inline-flex items-center justify-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-4 py-2 font-mono text-xs font-semibold text-cyan-300 transition-all hover:bg-cyan-400/20 hover:border-cyan-400/50 cursor-pointer"
-                  >
-                    <span>
-                      {openIndices.length === HOMEPAGE_FAQS.length
-                        ? "Collapse All Answers ↑"
-                        : "Expand All Answers ↓"}
-                    </span>
-                  </button>
-                  <a
-                    href="#contact"
-                    className="inline-flex items-center justify-center gap-1 text-xs font-semibold text-(--accent) hover:underline pt-1 text-center"
-                  >
-                    Have a custom question? Contact directly →
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            {/* Right Expandable Accordion List */}
-            <div className="lg:col-span-8 space-y-3">
-              <div className="flex items-center justify-between pb-1 px-1">
-                <span className="font-mono text-xs text-(--muted)">
-                  Showing all {HOMEPAGE_FAQS.length} Questions
-                </span>
-                <button
-                  onClick={toggleAllQuestions}
-                  className="text-xs font-medium text-(--accent) hover:underline cursor-pointer"
-                >
-                  {openIndices.length === HOMEPAGE_FAQS.length ? "Collapse All" : "Expand All"}
-                </button>
-              </div>
-
-              {HOMEPAGE_FAQS.map((faq, i) => {
-                const isOpen = openIndices.includes(i);
-                return (
-                  <div
-                    key={i}
-                    className={`card overflow-hidden border transition-all duration-200 ${
-                      isOpen
-                        ? "border-cyan-400/50 bg-(--surface-2)/60 shadow-md shadow-cyan-500/5"
-                        : "border-(--border)/80 hover:border-cyan-400/40 bg-(--card-bg)"
-                    }`}
-                  >
-                    <button
-                      onClick={() => toggleQuestion(i)}
-                      aria-expanded={isOpen}
-                      className="w-full flex items-center justify-between gap-4 p-5 text-start cursor-pointer transition-colors"
-                    >
-                      <span className="flex items-center gap-3 font-semibold text-sm sm:text-base text-(--foreground)">
-                        <span
-                          className={`font-mono text-xs transition-colors ${
-                            isOpen ? "text-cyan-400 font-bold" : "text-(--accent)"
-                          }`}
-                        >
-                          Q{i + 1}.
-                        </span>
-                        {faq.question}
-                      </span>
-                      <span
-                        className={`flex size-7 shrink-0 items-center justify-center rounded-full border text-xs font-mono transition-all duration-200 ${
-                          isOpen
-                            ? "rotate-180 bg-cyan-400 text-slate-950 border-cyan-400 font-bold"
-                            : "border-(--border) text-(--muted) hover:border-cyan-400/40"
-                        }`}
-                      >
-                        ↓
-                      </span>
-                    </button>
-                    <div
-                      className={`px-5 pb-5 pt-1 text-xs sm:text-sm leading-relaxed text-(--muted) border-t border-(--border)/50 bg-(--surface-2)/40 ${
-                        isOpen ? "animate-in fade-in slide-in-from-top-1 duration-200" : "hidden"
-                      }`}
-                    >
-                      <p>{faq.answer}</p>
-                    </div>
-                  </div>
-                );
-              })}
-
-              <div className="pt-3 text-center">
-                <button
-                  onClick={() => setIsSectionOpen(false)}
-                  className="inline-flex items-center gap-1.5 text-xs font-medium text-(--muted) hover:text-(--foreground) hover:underline cursor-pointer"
-                >
-                  <span>Collapse FAQ Section ↑</span>
-                </button>
-              </div>
-            </div>
-          </div>
+        <div className={styles.questions}>
+          {HOMEPAGE_FAQS.map((faq,i) => (
+            <details key={faq.question} open={opened.includes(i)}>
+              <summary onClick={e => {
+                e.preventDefault();
+                setOpened(prev => prev.includes(i) ? prev.filter(n=>n!==i) : [...prev,i]);
+              }}>{faq.question}</summary>
+              <p>{faq.answer}</p>
+            </details>
+          ))}
+          <a href="#contact" className={styles.action}>Ask me another question →</a>
         </div>
-      )}
+      </div>
     </section>
   );
 }
@@ -1431,7 +1151,7 @@ export default function Portfolio() {
         photoUrl={content.hero.photoUrl}
         t={t}
       />
-      <main>
+      <main className={styles.page}>
         <Hero content={content} t={t} />
         <AboutSection content={content} t={t} />
         <ServicesSection t={t} />
