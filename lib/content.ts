@@ -227,6 +227,20 @@ export const HOMEPAGE_FAQS: FAQItem[] = [
 /* Default content (seeded from Stibin's CVs & positioning)           */
 /* ------------------------------------------------------------------ */
 
+const freelanceExperience: Experience = {
+  company: "Freelancer",
+  role: "AI Engineer & AI Forward Deployed Engineer",
+  period: "Feb 2026 – Present",
+  location: "Dubai",
+  points: [
+    "Work directly with clients to map their workflows, identify where AI can help, and take prototypes through testing and deployment.",
+    "Built DocuAgent with Python, FastAPI, LangChain and ChromaDB so users can ask questions about documents and see the sources behind each answer.",
+    "Integrated a CV assistant into this Next.js portfolio with streaming replies, follow-up questions and direct contact links.",
+    "Build full-stack web and mobile applications with Next.js and Flutter, including authentication, API integrations and real-time notifications.",
+    "Improve website speed and search visibility through performance audits, technical SEO and structured data.",
+  ],
+};
+
 export const DEFAULT_CONTENT: PortfolioContent = {
   hero: {
     name: "Stibin Augustine",
@@ -246,7 +260,7 @@ export const DEFAULT_CONTENT: PortfolioContent = {
     location: "Bur Dubai, Dubai, UAE",
     email: "stibinaugustine3047@gmail.com",
     phone: "+971 56 556 4136",
-    availability: "Available for Projects & Roles · Dubai, UAE",
+    availability: "Available immediately · UAE Dependent Visa",
     resumeUrl: "",
   },
   about: {
@@ -317,6 +331,7 @@ export const DEFAULT_CONTENT: PortfolioContent = {
     },
   ],
   experience: [
+    freelanceExperience,
     {
       company: "App Station (Subsidiary of Applab, Qatar)",
       role: "Flutter Developer",
@@ -575,6 +590,8 @@ export function mergeWithDefaults(
     hero: {
       ...DEFAULT_CONTENT.hero,
       ...data.hero,
+      availability: data.hero?.availability?.replace(/\bvisit visa\b/gi, "Dependent Visa")
+        ?? DEFAULT_CONTENT.hero.availability,
       // Retire the previous Firestore portrait while keeping future admin uploads.
       photoUrl: data.hero && data.hero.photoVersion === DEFAULT_CONTENT.hero.photoVersion
         ? data.hero.photoUrl
@@ -582,7 +599,12 @@ export function mergeWithDefaults(
     },
     about: { ...DEFAULT_CONTENT.about, ...data.about },
     skills: data.skills ?? DEFAULT_CONTENT.skills,
-    experience: data.experience ?? DEFAULT_CONTENT.experience,
+    // Migrate the previous current role from Firestore and cached profiles.
+    experience: data.experience?.map((job) =>
+      /^brandova\s*studio$/i.test(job.company.trim()) && /present/i.test(job.period)
+        ? freelanceExperience
+        : job
+    ) ?? DEFAULT_CONTENT.experience,
     projects: data.projects ?? DEFAULT_CONTENT.projects,
     certifications:
       data.certifications && data.certifications.length > 0
