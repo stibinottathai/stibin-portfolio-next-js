@@ -234,8 +234,9 @@ const freelanceExperience: Experience = {
   location: "Dubai",
   points: [
     "Work directly with clients to map their workflows, identify where AI can help, and take prototypes through testing and deployment.",
-    "Built DocuAgent with Python, FastAPI, LangChain and ChromaDB so users can ask questions about documents and see the sources behind each answer.",
-    "Integrated a CV assistant into this Next.js portfolio with streaming replies, follow-up questions and direct contact links.",
+    "Built DocuAgent with Python, FastAPI, LangChain and ChromaDB and integrated it into this portfolio to answer CV questions with streaming replies and source citations.",
+    "Develop custom websites and business applications using WordPress, PHP and Next.js, from company websites and landing pages to e-commerce stores and customer portals.",
+    "Connect websites to databases and third-party services, automate business workflows, and maintain applications after launch.",
     "Build full-stack web and mobile applications with Next.js and Flutter, including authentication, API integrations and real-time notifications.",
     "Improve website speed and search visibility through performance audits, technical SEO and structured data.",
   ],
