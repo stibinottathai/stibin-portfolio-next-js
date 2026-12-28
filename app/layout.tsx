@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import ChatWidget from '@/components/chat-widget';
 import WhatsAppButton from "@/components/whatsapp-button";
 import { AUTHOR, SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
@@ -225,6 +226,7 @@ export default function RootLayout({
         <div className="scroll-progress" aria-hidden="true" />
         {children}
         <WhatsAppButton />
+        <ChatWidget />
       </body>
     </html>
   );

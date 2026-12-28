@@ -8,7 +8,7 @@ export default function WhatsAppButton() {
   return (
     <aside
       aria-label="Quick Contact"
-      className="fixed bottom-5 right-5 z-40 sm:bottom-6 sm:right-6"
+      className="fixed bottom-20 right-5 z-40 sm:bottom-22 sm:right-6"
     >
       <a
         href={whatsappUrl}
